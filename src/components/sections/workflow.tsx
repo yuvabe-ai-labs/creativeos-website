@@ -1,6 +1,7 @@
 import { WorkflowCapsuleLoop } from "@/components/diagrams/workflow-capsule-loop";
+import { WorkflowCapsuleLoopStacked } from "@/components/diagrams/workflow-capsule-loop-stacked";
 import { Reveal } from "@/components/motion/reveal";
-import { ScrollHint, Section, SectionHeading } from "@/components/site/section";
+import { Section, SectionHeading } from "@/components/site/section";
 
 const DEMO_VIDEO_SRC =
   "https://storage.googleapis.com/creativeos-assets/demo-assets/Demo(comp).mp4";
@@ -52,28 +53,20 @@ export function Workflow() {
         </Reveal>
 
         {/*
-          The capsule loop from Sales Deck slide 03, straight on the canvas. Its
-          viewBox is 1560x560 and the stage labels sit at 19-20px, so it needs
-          real width to stay legible — below ~860px it scrolls sideways rather
-          than shrinking the type. The strip is pulled out to the screen edges
-          on the way, so the loop visibly continues past the viewport instead
-          of stopping dead at the gutter.
+          The capsule loop from Sales Deck slide 03. Its viewBox is 1560x560
+          and the stage labels sit at 19-20px, so it needs roughly 1160px to
+          stay legible — below `lg` the upright redraw runs instead. It used to
+          scroll sideways inside an 860px box, which cut "Produce the asset"
+          off the edge; half a loop is not a loop.
         */}
         <Reveal delay={0.08}>
-          <div className="mt-10 @container sm:mt-[52px]">
-            <div
-              data-signal-flow
-              className="-mx-5 overflow-x-auto px-5 [-webkit-overflow-scrolling:touch] sm:-mx-8 sm:px-8"
-            >
-              <div className="min-w-[860px] px-4 py-6">
-                <WorkflowCapsuleLoop tone="dark" />
-              </div>
+          <div data-signal-flow className="mt-10 sm:mt-[52px]">
+            <div className="hidden px-4 py-6 lg:block">
+              <WorkflowCapsuleLoop tone="dark" />
             </div>
-            {/* Hidden by container query the moment the whole loop fits, so it
-                only ever appears when there really is more to the right. */}
-            <ScrollHint tone="dark" className="@min-[860px]:hidden">
-              Scroll to follow the full loop
-            </ScrollHint>
+            <div className="lg:hidden">
+              <WorkflowCapsuleLoopStacked />
+            </div>
           </div>
         </Reveal>
 

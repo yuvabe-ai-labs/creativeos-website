@@ -1,7 +1,7 @@
 import { SignalLens } from "@/components/diagrams/signal-lens";
+import { SignalLensStacked } from "@/components/diagrams/signal-lens-stacked";
 import { Reveal } from "@/components/motion/reveal";
 import {
-  ScrollHint,
   Section,
   SectionHeading,
   SectionLede,
@@ -30,30 +30,22 @@ export function MarketSignals() {
           {/*
             The lens draws straight on the washed canvas — no panel.
 
-            Its labels are set to render at ~14px against a 1080-unit viewBox,
-            so it cannot simply shrink to a phone: under ~720px the type stops
-            being readable and it scrolls sideways instead. Two things make
-            that scroll honest rather than a silent crop — the strip runs
-            edge-to-edge (negative margins cancel the section gutter, so the
-            diagram visibly continues past the screen instead of stopping at a
-            padding line), and a hint sits under it. The hint is hidden by a
-            container query the moment the section is wide enough to show the
-            whole lens, so it never lies.
+            Two drawings of one argument, swapped at `lg`. The wide lens is
+            authored so its labels RENDER at ~14px, which takes about 1160px of
+            width; below `lg` there is nowhere near that, so the portrait
+            redraw takes over rather than the wide one scrolling sideways at
+            720px with its type down at 8.7px and its output off-screen.
           */}
-          <div className="mt-9 @container sm:mt-11">
-            <div
-              data-signal-flow
-              className="-mx-5 overflow-x-auto px-5 [-webkit-overflow-scrolling:touch] sm:-mx-8 sm:px-8"
-            >
-              <div className="min-w-[720px]">
-                <SignalLens />
-              </div>
+          <div data-signal-flow className="mt-9 sm:mt-11">
+            <div className="hidden lg:block">
+              <SignalLens />
             </div>
-            <ScrollHint className="@min-[720px]:hidden">
-              Scroll to follow the signals through
-            </ScrollHint>
+            <div className="lg:hidden">
+              <SignalLensStacked />
+            </div>
           </div>
         </Reveal>
+
       </div>
     </Section>
   );

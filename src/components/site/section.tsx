@@ -105,42 +105,6 @@ export function SectionLede({
   );
 }
 
-/**
- * The affordance under a diagram that is too wide to fit and scrolls sideways.
- *
- * Two diagrams on the page have a floor width below which their type stops
- * being legible, so on a phone they scroll rather than shrink. A scroll
- * container gives no signal that it has more inside it, and a diagram that
- * quietly ends at the screen edge just looks broken — this says it does not.
- *
- * The caller passes the container query that hides it (`@min-[720px]:hidden`
- * and so on, matching the diagram's own min-width) so it disappears exactly
- * when there is nothing left to scroll to. Tailwind needs those literal in
- * source, which is why the variant is a prop rather than a number.
- */
-export function ScrollHint({
-  children,
-  tone = "light",
-  className,
-}: {
-  children: React.ReactNode;
-  tone?: "light" | "dark";
-  className?: string;
-}) {
-  return (
-    <p
-      className={cn(
-        "m-0 mt-3 flex items-center gap-2 text-[12px] leading-none font-medium tracking-[0.14em] uppercase",
-        tone === "dark" ? "text-white/40" : "text-ink-faint",
-        className,
-      )}
-    >
-      {children}
-      <span aria-hidden="true">→</span>
-    </p>
-  );
-}
-
 /** The white, hairline-bordered panel every diagram sits inside. */
 export function DiagramFrame({
   className,

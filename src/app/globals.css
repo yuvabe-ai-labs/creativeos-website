@@ -416,6 +416,79 @@
   77.483% { transform: scale(1); }
   88% { fill: #7343e3; stroke: #7343e3; transform: scale(1); }
   99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+
+}
+/* --- upright capsule (workflow-capsule-loop-stacked) -----------------------
+   The portrait redraw runs the same devices as the wide capsule, but neither
+   its travel nor its arrivals can share the wide keyframes.
+
+   TRAVEL IS PACED, NOT LINEAR. Upright, all six stages sit on one straight
+   edge, which is only 36% of the stadium's perimeter — a stadium's two sides
+   are equal, so no geometry gets that past 50%. At a constant speed the dot
+   would clear all six stages in the first 4.3s and then crawl an empty return
+   for 7.7s. So it walks the stage edge over the first 70% of the cycle and
+   sweeps the return in the remaining 30%, which also happens to say what the
+   band says: the work accumulates, then it starts again.
+
+   Both paths carry `pathLength="2488"`, the wide capsule's real length, so
+   every dash pattern over there — the dot's, and all three comet glow layers —
+   ports across unchanged.
+
+   That leaves the arrivals, which are a property of where the stages sit:
+   evenly at 0/14/28/42/56/70% of the cycle, baked below because a latch must
+   run to an absolute reset (see the note above cosstage1).
+   -------------------------------------------------------------------------- */
+@keyframes cosloopV {
+  0% { stroke-dashoffset: 0; }
+  70% { stroke-dashoffset: -899; }
+  100% { stroke-dashoffset: -2488; }
+}
+@keyframes cosloopVDraw {
+  0% { stroke-dashoffset: 2483; }
+  70% { stroke-dashoffset: 1586; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes cosstageV1 {
+  0% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  0.2% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  1.9% { transform: scale(1); }
+  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
+  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+}
+@keyframes cosstageV2 {
+  0%, 14% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  14.2% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  15.9% { transform: scale(1); }
+  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
+  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+}
+@keyframes cosstageV3 {
+  0%, 28% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  28.2% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  29.9% { transform: scale(1); }
+  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
+  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+}
+@keyframes cosstageV4 {
+  0%, 42% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  42.2% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  43.9% { transform: scale(1); }
+  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
+  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+}
+@keyframes cosstageV5 {
+  0%, 56% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  56.2% { fill: #7343e3; stroke: #7343e3; transform: scale(1.35); }
+  57.9% { transform: scale(1); }
+  88% { fill: #7343e3; stroke: #7343e3; transform: scale(1); }
+  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+}
+@keyframes cosstageV6 {
+  0%, 70% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  70.2% { fill: #7343e3; stroke: #7343e3; transform: scale(1.35); }
+  71.9% { transform: scale(1); }
+  88% { fill: #7343e3; stroke: #7343e3; transform: scale(1); }
+  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
 }
 
 /* --- sequenced hops (comparison cards) ------------------------------------
