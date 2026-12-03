@@ -17,13 +17,13 @@ export function ToolSprawl() {
           {/* The eyebrow states the problem, so the heading answers it. "One
               asset, five tools." named the pain and left the product unsaid —
               the odd one out among 03, 04 and 05, which all lead with what
-              CreativeOS does. "Canvas" is the lede's own word for it. */}
+              Plenty does. "Canvas" is the lede's own word for it. */}
           <SectionHeading className="max-w-[24ch]">
             One canvas, not five tools.
           </SectionHeading>
           <SectionLede>
             Script in one tool, images in another, video in a third. Every fix
-            means re-briefing the brand from zero — on CreativeOS the whole
+            means re-briefing the brand from zero — on Plenty the whole
             pipeline lives on one canvas.
           </SectionLede>
         </Reveal>
@@ -39,7 +39,7 @@ export function ToolSprawl() {
 
           <ComparisonCard
             tone="creativeos"
-            title="With CreativeOS"
+            title="With Plenty"
             caption="An error found in review goes straight back — fixed on the same canvas, context intact."
           >
             <CanvasLoop />

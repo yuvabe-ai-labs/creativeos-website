@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { CtaLink } from "@/components/site/cta-link";
@@ -32,19 +33,22 @@ export function SiteHeader({ tone = "light" }: SiteHeaderProps) {
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-5 sm:h-[72px] sm:gap-6 sm:px-8">
-        <Link href="/" className={dark ? "text-white" : "text-ink"}>
-          <span className="font-display text-[17px] leading-none font-medium tracking-[-0.02em] sm:text-[19px]">
-            Creative
-            <span
-              className={
-                dark
-                  ? "text-[#7343e3] [text-shadow:0_0_16px_rgba(115,67,227,.6)]"
-                  : "text-purple"
-              }
-            >
-              OS
-            </span>
-          </span>
+        {/* The brush-script wordmark, cut from the brand artwork in two
+            colours: white for the night hero, ink for the light chrome.
+            576×278 source, shown ~2× down for sharp edges on retina. */}
+        <Link href="/" className="flex shrink-0 items-center">
+          <Image
+            src={
+              dark
+                ? "/assets/plenty-wordmark-white.png"
+                : "/assets/plenty-wordmark-ink.png"
+            }
+            alt="Plenty"
+            width={576}
+            height={278}
+            loading="eager"
+            className="block h-8 w-auto sm:h-9"
+          />
         </Link>
 
         <nav className="flex items-center gap-5 sm:gap-[30px]">

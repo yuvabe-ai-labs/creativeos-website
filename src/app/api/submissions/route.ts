@@ -39,7 +39,7 @@ export async function POST(request: Request) {
   } catch {
     return fail(400, "That submission could not be read.");
   }
-
+ 
   // Honeypot: report success so a bot cannot tell it was caught, write nothing.
   const decoy = (body as Record<string, unknown> | null)?.[HONEYPOT_FIELD];
   if (typeof decoy === "string" && decoy.trim() !== "") {

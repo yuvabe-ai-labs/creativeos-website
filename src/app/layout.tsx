@@ -25,9 +25,9 @@ const gilroy = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "CreativeOS | Faster D2C Reel and Post Production",
+  title: "Plenty | Faster D2C Reel and Post Production",
   description:
-    "CreativeOS helps D2C agencies produce reels and static posts faster by combining brand context, market signals, previous generations, and reusable production learning.",
+    "Plenty helps D2C agencies produce reels and static posts faster by combining brand context, market signals, previous generations, and reusable production learning.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

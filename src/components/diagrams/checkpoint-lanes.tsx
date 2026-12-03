@@ -32,7 +32,7 @@ export function CheckpointLanes() {
     <line x1="60" y1="248" x2="1020" y2="248" stroke="#e5e7eb" strokeWidth="1" />
     
     <text x="46" y="296" style={{ fontWeight: "500", fontSize: "13px" }} fill="#4c24ab">With</text>
-    <text x="46" y="314" style={{ fontWeight: "500", fontSize: "13px" }} fill="#4c24ab">CreativeOS</text>
+    <text x="46" y="314" style={{ fontWeight: "500", fontSize: "13px" }} fill="#4c24ab">Plenty</text>
     <path d="M160,308 C220,300 270,314 320,308 C420,298 500,316 600,308" fill="none" stroke="#aab1bf" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="3 8" />
     <circle cx="320" cy="308" r="7" fill="#f04e28" />
     <text x="320" y="284" textAnchor="middle" style={{ fontWeight: "500", fontSize: "11px" }} fill="#6b7280">same flaw</text>

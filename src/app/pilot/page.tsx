@@ -10,7 +10,7 @@ import { planFromQuery } from "@/lib/submissions";
 export const metadata: Metadata = {
   title: `Start with a pilot | ${SITE.product}`,
   description:
-    "Pilot CreativeOS with one active D2C brand. One recurring workflow, measured against how you produce today — findings shared either way.",
+    "Pilot Plenty with one active D2C brand. One recurring workflow, measured against how you produce today — findings shared either way.",
   alternates: { canonical: "/pilot" },
 };
 
@@ -47,7 +47,7 @@ export default async function PilotPage({
                 Pilot programme
               </div>
               <h1 className="font-display m-0 max-w-[20ch] text-[clamp(2.3rem,4.4vw,3.8rem)] leading-[1.05] font-normal tracking-[-0.03em] text-ink">
-                Pilot CreativeOS with one active D2C brand.
+                Pilot Plenty with one active D2C brand.
               </h1>
               <p className="mt-5 mb-0 max-w-[52ch] text-[17px] leading-[26px] text-ink-muted text-pretty sm:mt-[26px] sm:text-[18px] sm:leading-[28px]">
                 One brand. One recurring workflow. Measured against how you

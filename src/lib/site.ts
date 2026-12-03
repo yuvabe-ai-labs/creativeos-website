@@ -5,7 +5,7 @@
  * them accurate and change them in one place.
  */
 export const SITE = {
-  product: "CreativeOS",
+  product: "Plenty",
   legalEntity: "Yuvabe Studios",
   address: "Auroville, Tamil Nadu 605101, India",
   jurisdiction: "India",
@@ -21,7 +21,7 @@ export const SITE = {
 } as const;
 
 /**
- * The Meta permissions CreativeOS requests, and the reason for each.
+ * The Meta permissions Plenty requests, and the reason for each.
  *
  * App Review compares the justification you submit against what your Privacy
  * Policy says you do. Keep this list identical to the permissions actually
@@ -35,7 +35,7 @@ export const META_PERMISSIONS = [
   },
   {
     name: "instagram_content_publish",
-    use: "Publish the reels and static posts you have reviewed and approved inside CreativeOS to your connected Instagram Business account.",
+    use: "Publish the reels and static posts you have reviewed and approved inside Plenty to your connected Instagram Business account.",
   },
   {
     name: "pages_show_list",

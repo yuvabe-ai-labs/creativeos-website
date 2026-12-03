@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ---------------------------------------------------------------------------
-   CreativeOS design tokens
+   Plenty design tokens
    Ported from the Design Canvas source (design-reference/.../CreativeOS Home v2).
    The SVG diagrams reference these same hex values literally, so keep the two
    in sync when either changes.
@@ -997,7 +997,7 @@
   }
 }
 
-/* shadcn/ui token surface, retuned to the CreativeOS palette so any component
+/* shadcn/ui token surface, retuned to the Plenty palette so any component
    pulled from the registry later lands on-brand by default. */
 :root {
   --background: #fcfcfd;
@@ -1263,6 +1263,94 @@
   }
   50% {
     transform: translateY(7px);
+  }
+}
+
+/* --- PLAN CARDS (landing #pricing) ----------------------------------------
+   Copies the app's Plans screen: exactly one card is raised at a time.
+     1. If a card is hovered, that card is raised.
+     2. Otherwise, if a card holds keyboard focus, that card is raised.
+     3. Otherwise the popular card ([data-popular]) is raised.
+   `:focus-visible` rather than `:focus-within`, so a mouse click does not leave
+   its card stuck up after the pointer leaves. `:has()` cannot nest, so the
+   "nothing focused" test sits on the grid, not on a card.
+   The raised selector list is repeated for the button, which follows it.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .plan-card {
+    @apply flex h-full flex-col rounded-[12px] border border-line bg-white p-6;
+    box-shadow:
+      0 1px 2px rgba(11, 15, 25, 0.08),
+      0 6px 14px rgba(11, 15, 25, 0.1);
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .plan-grid:not(:has(.plan-card:hover)):not(:has(:focus-visible))
+    .plan-card[data-popular],
+  .plan-grid .plan-card:hover,
+  .plan-grid:not(:has(.plan-card:hover)) .plan-card:has(:focus-visible) {
+    transform: translateY(-12px);
+    border-color: color-mix(in oklab, var(--color-purple) 35%, transparent);
+    box-shadow: 0 22px 48px
+      color-mix(in oklab, var(--color-purple) 18%, transparent);
+  }
+
+  /* Resting button: outlined. */
+  .plan-cta {
+    @apply mt-6 inline-flex w-full items-center justify-center rounded-lg border px-[26px] py-[15px] text-[15px] leading-none font-medium whitespace-nowrap;
+    border-color: color-mix(in oklab, var(--color-purple) 30%, transparent);
+    background-color: transparent;
+    color: var(--color-purple);
+    transition:
+      background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .plan-cta:hover {
+    background-color: color-mix(in oklab, var(--color-purple) 5%, transparent);
+  }
+  /* Focus is always shown by the ring, never by the lift alone. */
+  .plan-cta:focus-visible {
+    outline: 2px solid var(--color-purple);
+    outline-offset: 2px;
+  }
+
+  /* Raised card's button: filled. */
+  .plan-grid:not(:has(.plan-card:hover)):not(:has(:focus-visible))
+    .plan-card[data-popular]
+    .plan-cta,
+  .plan-grid .plan-card:hover .plan-cta,
+  .plan-grid:not(:has(.plan-card:hover))
+    .plan-card:has(:focus-visible)
+    .plan-cta {
+    border-color: var(--color-purple);
+    background-color: var(--color-purple);
+    color: white;
+  }
+  .plan-grid:not(:has(.plan-card:hover)):not(:has(:focus-visible))
+    .plan-card[data-popular]
+    .plan-cta:hover,
+  .plan-grid .plan-card:hover .plan-cta:hover,
+  .plan-grid:not(:has(.plan-card:hover))
+    .plan-card:has(:focus-visible)
+    .plan-cta:hover {
+    border-color: var(--color-purple-deep);
+    background-color: var(--color-purple-deep);
+  }
+}
+
+/* Reduced motion: the raise is still shown — halo, border and filled button —
+   but nothing moves and nothing animates. */
+@media (prefers-reduced-motion: reduce) {
+  .plan-card {
+    transform: none !important;
+    transition: none;
+  }
+  .plan-cta {
+    transition: none;
   }
 }
 

@@ -37,7 +37,7 @@ export function ProductionSystem() {
             A production system that remembers how your agency works.
           </SectionHeading>
           <SectionLede>
-            A chat remembers a conversation. CreativeOS remembers how your
+            A chat remembers a conversation. Plenty remembers how your
             agency produces work for the brand.
           </SectionLede>
         </Reveal>

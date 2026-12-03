@@ -8,7 +8,7 @@ import { CtaLink } from "@/components/site/cta-link";
 
   Ground is the night token with the light hero's three aurora washes re-tuned
   for dark; scattered output cards orbit a centered headline. Every image is a
-  placeholder (public/assets/hero/placeholder-*) awaiting real CreativeOS
+  placeholder (public/assets/hero/placeholder-*) awaiting real Plenty
   output — swap the files, keep the frames.
 
   Positions are percentages of the hero, not a grid: the scatter *is* the
@@ -46,7 +46,9 @@ const CARDS: Array<{
   {
     src: "/assets/hero/placeholder-11.jpg",
     alt: "Amber dropper bottle still",
-    pos: { left: "31%", top: "5%", width: "clamp(110px, 12vw, 190px)" },
+    // 25%, not 31%: at 31% the card's right edge ran over the start of the
+    // "Built for high-volume D2C agencies" eyebrow.
+    pos: { left: "25%", top: "5%", width: "clamp(110px, 12vw, 190px)" },
     ratio: "4 / 3",
     delay: 0.24,
     float: "7.5s",
@@ -156,7 +158,7 @@ function MobileCluster() {
               // photo; the cluster's middle card is a bright flat-lay, so it
               // needs its own ground to stay readable.
               <span className="absolute top-2 left-2 rounded-full bg-black/45 px-2 py-1 text-[7px] leading-none font-medium tracking-[0.18em] text-white uppercase backdrop-blur-[2px]">
-                Made in CreativeOS
+                Made in Plenty
               </span>
             ) : null}
           </div>
@@ -260,7 +262,7 @@ export function HeroFlora() {
               />
               {card.watermark ? (
                 <span className="absolute top-3 left-4 text-[10px] leading-none font-medium tracking-[0.22em] text-white/75 uppercase">
-                  Made in CreativeOS
+                  Made in Plenty
                 </span>
               ) : null}
             </div>
@@ -309,7 +311,7 @@ export function HeroFlora() {
               withArrow={false}
               className="rounded-full bg-yellow px-7 py-[15px] text-ink hover:bg-[#ffd75c]"
             >
-              Pilot CreativeOS with One Brand
+              Pilot Plenty with One Brand
             </CtaLink>
             <CtaLink
               href="#workflow"

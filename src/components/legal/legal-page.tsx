@@ -18,11 +18,14 @@ export function LegalPage({
   title,
   summary,
   toc,
+  lastUpdated = SITE.legalLastUpdated,
   children,
 }: {
   title: string;
   summary: string;
   toc: TocEntry[];
+  /** Defaults to the shared legal date; pass one when a page moves on its own. */
+  lastUpdated?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -42,7 +45,7 @@ export function LegalPage({
                 {summary}
               </p>
               <p className="mt-6 mb-0 text-[14px] leading-[21px] text-ink-faint">
-                Last updated {SITE.legalLastUpdated} · {SITE.product} is
+                Last updated {lastUpdated} · {SITE.product} is
                 operated by {SITE.legalEntity}, {SITE.address}
               </p>
             </Reveal>

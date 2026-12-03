@@ -30,7 +30,7 @@ export function ContextCost() {
 
           <ComparisonCard
             tone="creativeos"
-            title="CreativeOS — set once, run parallel"
+            title="Plenty — set once, run parallel"
             stat={{ value: "1×", label: "context setup, for 3 reels" }}
             caption="Inputs set once — all three reels generate in parallel, a fraction of the time."
           >

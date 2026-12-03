@@ -22,7 +22,6 @@ const COLUMNS = [
     links: [
       { label: "Yuvabe Studios", href: "https://yuvabe.com" },
       { label: "Pilot programme", href: "/pilot" },
-      { label: "Contact", href: `mailto:${SITE.contactEmail}` },
     ],
   },
   {
@@ -30,6 +29,7 @@ const COLUMNS = [
     links: [
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms & Conditions", href: "/terms" },
+      { label: "Refund & Cancellation", href: "/terms#refunds" },
       // Meta App Review looks for a reachable deletion route from the policy;
       // this shortcut points at the section that documents it.
       { label: "Data deletion", href: "/privacy#deletion" },
@@ -40,14 +40,11 @@ const COLUMNS = [
 export function SiteFooter() {
   return (
     <footer className="bg-night bg-[linear-gradient(180deg,#1a1237_0%,#0f0c22_100%)]">
-      <RevealGroup className="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:px-8 sm:pt-16 sm:pb-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <RevealGroup className="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:px-8 sm:pt-16 sm:pb-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.1fr]">
         <RevealItem>
           <div className="mb-[18px]">
             <span className="font-display text-[19px] leading-none font-medium tracking-[-0.02em] text-white">
-              Creative
-              <span className="text-[#7343e3] [text-shadow:0_0_16px_rgba(115,67,227,.6)]">
-                OS
-              </span>
+              Plenty
             </span>
           </div>
           <p className="mt-0 mb-6 max-w-[34ch] text-[14px] leading-[21px] text-white/55">
@@ -85,6 +82,34 @@ export function SiteFooter() {
             })}
           </RevealItem>
         ))}
+
+        {/* The site's one "Contact us" block: the footer is on every page, so
+            no separate page is needed. Styled as a fifth column so it lines up
+            with the link columns. The legal pages no longer carry their own
+            Contact sections; this is the one place the details appear. Every
+            value comes from SITE, the same source the legal pages quote. */}
+        <RevealItem>
+          {/* Read as information, not links: one paragraph in the muted tone
+              of the brand blurb, rather than the brighter, spaced-out rows the
+              link columns use. */}
+          <address id="contact-us" className="scroll-mt-24 not-italic">
+            <div className="mb-4 text-[12px] leading-none font-medium tracking-[0.22em] text-white/40 uppercase">
+              Contact us
+            </div>
+            <p className="m-0 max-w-[30ch] text-[14px] leading-[21px] text-white/55">
+              {SITE.legalEntity}
+              <br />
+              {SITE.address}
+              <br />
+              <a
+                href={`mailto:${SITE.contactEmail}`}
+                className="text-white/75 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white"
+              >
+                {SITE.contactEmail}
+              </a>
+            </p>
+          </address>
+        </RevealItem>
       </RevealGroup>
 
       <div className="mx-auto max-w-[1240px] px-5 pb-10 sm:px-8">

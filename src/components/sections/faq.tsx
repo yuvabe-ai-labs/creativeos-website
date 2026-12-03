@@ -10,10 +10,10 @@ import { Section, SectionHeading } from "@/components/site/section";
 const QUESTIONS = [
   {
     q: "Is this an image or video generator?",
-    a: "CreativeOS is the production layer around generation. It brings brand context, references, market signals, prompts, controls, attempts, and approvals into one connected workflow.",
+    a: "Plenty is the production layer around generation. It brings brand context, references, market signals, prompts, controls, attempts, and approvals into one connected workflow.",
   },
   {
-    q: "Does CreativeOS replace our existing models?",
+    q: "Does Plenty replace our existing models?",
     a: "Not necessarily. It can coordinate the models used by the agency while preserving the production context around their outputs.",
   },
   {
@@ -26,7 +26,7 @@ const QUESTIONS = [
   },
   {
     q: "How is it connected to market trends?",
-    a: "CreativeOS brings current D2C category, format, competitor, and cultural signals into creative planning. Each signal carries its source and freshness.",
+    a: "Plenty brings current D2C category, format, competitor, and cultural signals into creative planning. Each signal carries its source and freshness.",
   },
   {
     q: "Does it guarantee better-performing content?",
@@ -38,7 +38,7 @@ const QUESTIONS = [
   },
   {
     q: "Will designers lose control?",
-    a: "No. Designers select directions, references, controls, edits, and approved outputs. CreativeOS reduces repeated setup and context reconstruction.",
+    a: "No. Designers select directions, references, controls, edits, and approved outputs. Plenty reduces repeated setup and context reconstruction.",
   },
 ];
 

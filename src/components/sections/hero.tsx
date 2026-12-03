@@ -69,7 +69,7 @@ export function Hero() {
           </RevealItem>
 
           <RevealItem className="mt-8 flex flex-wrap gap-3">
-            <CtaLink href="/pilot">Pilot CreativeOS with One Brand</CtaLink>
+            <CtaLink href="/pilot">Pilot Plenty with One Brand</CtaLink>
             <CtaLink href="#workflow" tone="outline" withArrow={false}>
               See How It Works
             </CtaLink>

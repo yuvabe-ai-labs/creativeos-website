@@ -16,7 +16,7 @@ export function CheckpointReview() {
         </marker>
       </defs>
       <rect x="46" y="36" width="708" height="400" rx="30" fill="rgba(88,41,199,.04)" stroke="rgba(88,41,199,.35)" strokeWidth="2" />
-      <text x="84" y="76" style={{ fontWeight: "500", fontSize: "18px", letterSpacing: "3.9px" }} fill="#5829c7">CREATIVEOS</text>
+      <text x="84" y="76" style={{ fontWeight: "500", fontSize: "18px", letterSpacing: "3.9px" }} fill="#5829c7">PLENTY</text>
       <g fill="none" stroke="#9688c0" strokeWidth="3.4" strokeLinecap="round" strokeDasharray="2 14">
         <line x1="226" y1="200" x2="364" y2="200" />
         <line x1="426" y1="200" x2="574" y2="200" />

@@ -14,7 +14,7 @@ export function ReviewCheckpoint() {
           </SectionHeading>
           <SectionLede>
             The same mistake costs a few credits in an image — and a full batch
-            in video. CreativeOS adds a senior review checkpoint before any video
+            in video. Plenty adds a senior review checkpoint before any video
             is generated.
           </SectionLede>
         </Reveal>
@@ -30,7 +30,7 @@ export function ReviewCheckpoint() {
 
           <ComparisonCard
             tone="creativeos"
-            title="With CreativeOS"
+            title="With Plenty"
             caption="Review sits before video — the error is fixed once, at the image."
           >
             <CheckpointReview />

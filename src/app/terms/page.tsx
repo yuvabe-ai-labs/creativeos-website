@@ -22,6 +22,7 @@ const TOC: TocEntry[] = [
   { id: "meta", label: "Instagram and Meta" },
   { id: "third-party", label: "Other third-party services" },
   { id: "fees", label: "Fees" },
+  { id: "refunds", label: "Refunds and cancellation" },
   { id: "our-ip", label: "Our intellectual property" },
   { id: "confidentiality", label: "Confidentiality" },
   { id: "warranties", label: "Disclaimers" },
@@ -30,14 +31,13 @@ const TOC: TocEntry[] = [
   { id: "termination", label: "Term and termination" },
   { id: "governing-law", label: "Governing law" },
   { id: "changes", label: "Changes" },
-  { id: "contact", label: "Contact" },
 ];
 
 export default function TermsPage() {
   return (
     <LegalPage
       title="Terms & Conditions"
-      summary={`These terms govern your use of ${SITE.product}. They cover what the service does, what you may and may not do with it, who owns what, and the additional rules that apply when you connect an Instagram Business account for publishing.`}
+      summary={`These terms govern your use of ${SITE.product}. They cover what the service does, what you may and may not do with it, who owns what, how cancellation and refunds work, and the additional rules that apply when you connect an Instagram Business account for publishing.`}
       toc={TOC}
     >
       <h2 id="agreement">1. The agreement</h2>
@@ -212,7 +212,7 @@ export default function TermsPage() {
         </li>
         <li>
           You can disconnect at any time in the workspace, or revoke our access
-          from Meta directly. Section 8 of our{" "}
+          from Meta directly. Section 9 of our{" "}
           <a href="/privacy">Privacy Policy</a> explains what we delete and when.
         </li>
         <li>
@@ -241,10 +241,148 @@ export default function TermsPage() {
         or pilot agreement with your organisation. Unless that document says
         otherwise, fees exclude taxes, and generation costs charged by model
         providers are passed through. Pilots may be provided at no charge; that
-        does not waive any other part of these terms.
+        does not waive any other part of these terms. How cancellation, refunds
+        and credits work is set out in section 11.
       </p>
 
-      <h2 id="our-ip">11. Our intellectual property</h2>
+      {/* The site's Refund and Cancellation Policy. The footer links straight
+          here (/terms#refunds), so keep the `refunds` id. It describes what the
+          billing system actually does; if billing behaviour changes, change
+          this section with it. */}
+      <h2 id="refunds">11. Refunds and cancellation</h2>
+      <p>
+        {SITE.product} plans are paid monthly through our payment processor,
+        Razorpay. This section explains how to cancel, when money is and is not
+        refunded, and what happens to your credits.
+      </p>
+
+      <h3>Cancelling a plan</h3>
+      <p>
+        Only the agency owner can cancel, from <strong>Billing → Cancel
+        plan</strong> in the workspace. Before the cancellation goes through,
+        the owner is shown exactly what will happen.
+      </p>
+      <p>If the plan is paid up:</p>
+      <ul>
+        <li>You will not be charged again.</li>
+        <li>
+          Your plan and its credits keep working until the end of the month you
+          have already paid for. Top-ups can still be bought and used until
+          then.
+        </li>
+        <li>
+          There is no refund for the rest of that month.
+        </li>
+        <li>
+          You cannot change plan once it is cancelled, and a new plan can only be
+          chosen once the current one has ended.
+        </li>
+        <li>
+          When the paid month ends, the plan ends and AI generation stops until
+          the owner chooses a plan again.
+        </li>
+      </ul>
+      <p>
+        If a payment is due because a renewal has failed, cancelling ends the
+        plan straight away, as there is no paid month left. There is no refund.
+      </p>
+      <p>
+        Cancelling never deletes your work. Clients, brand kits, canvases and
+        assets all stay in the workspace. Unused credits end with the plan.
+      </p>
+
+      <h3>Refunds</h3>
+      <ul>
+        <li>
+          Payments for plans and top-ups are non-refundable, including for any
+          part of a month you do not use.
+        </li>
+        <li>
+          Changing plan does not refund or split a month. The new plan starts
+          from your next payment, and you cannot upgrade partway through a
+          month. If you need more credits now, buy a top-up.
+        </li>
+        <li>
+          If you believe a payment was taken in error, email{" "}
+          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Any
+          refund we agree to is made through Razorpay to the original payment
+          method, and the matching unused credits are removed from your
+          workspace. How long it takes to reach you depends on your bank or
+          payment provider.
+        </li>
+      </ul>
+
+      <h3>Credits</h3>
+      <ul>
+        <li>
+          <strong>Plan credits</strong> last for the paid month they come with.
+          At renewal, unused credits from the previous month end, top-ups
+          included, and the new month&apos;s credits arrive once the payment is
+          confirmed.
+        </li>
+        <li>
+          <strong>Top-ups</strong> end when the plan month ends. A top-up bought
+          after a plan month has ended lasts 30 days, so a paid top-up is never
+          lost.
+        </li>
+        <li>
+          <strong>Free credits</strong> end on the date shown with them.
+        </li>
+        <li>
+          Credits are used in the order they expire: free credits first, then
+          plan credits, then top-ups.
+        </li>
+        <li>Credits that end unused are not refunded.</li>
+        <li>
+          If an AI run fails or is cancelled, every credit it was holding is
+          returned to you automatically. A completed run is charged only what it
+          actually cost.
+        </li>
+        <li>
+          We can add credits, remove unused credits, or change when credits
+          expire. Every such change is recorded, with who made it and why.
+        </li>
+      </ul>
+
+      <h3>Failed payments</h3>
+      <ul>
+        <li>
+          If a renewal payment fails, AI generation pauses straight away; there
+          is no grace period. You can still view everything in the workspace.
+        </li>
+        <li>
+          The owner can pay from <strong>Billing → Pay now</strong>. The plan and
+          its credits come back as soon as the payment goes through.
+        </li>
+        <li>A plan left unpaid for 30 days is ended.</li>
+        <li>
+          Under Reserve Bank of India rules, plans costing more than ₹15,000 a
+          month including GST cannot renew automatically. Each renewal waits
+          until the owner approves the charge in Razorpay.
+        </li>
+      </ul>
+
+      <h3>Price changes</h3>
+      <ul>
+        <li>
+          A price change applies from your next payment, never to a month you
+          have already paid for.
+        </li>
+        <li>
+          If you pay by UPI or bank mandate, the owner must approve the new
+          price, or the plan ends at the end of the paid month. Approving it
+          involves a small test charge, which Razorpay refunds automatically.
+        </li>
+      </ul>
+
+      <h3>Billing managed by {SITE.legalEntity}</h3>
+      <p>
+        If your agency moves from paying through Razorpay to billing managed
+        directly by {SITE.legalEntity}, the Razorpay plan is cancelled, with no
+        refund for the current month.
+      </p>
+
+      <h2 id="our-ip">12. Our intellectual property</h2>
       <p>
         We own {SITE.product} — the software, interface, documentation, branding
         and everything we develop in providing it. These terms grant you a
@@ -253,7 +391,7 @@ export default function TermsPage() {
         product, without obligation to you.
       </p>
 
-      <h2 id="confidentiality">12. Confidentiality</h2>
+      <h2 id="confidentiality">13. Confidentiality</h2>
       <p>
         Each of us may receive confidential information from the other. Neither
         will disclose it except to people who need it and are bound by comparable
@@ -261,7 +399,7 @@ export default function TermsPage() {
         client material and production data are your confidential information.
       </p>
 
-      <h2 id="warranties">13. Disclaimers</h2>
+      <h2 id="warranties">14. Disclaimers</h2>
       <p>
         {SITE.product} is provided &ldquo;as is&rdquo; and &ldquo;as
         available&rdquo;. To the fullest extent the law allows, we exclude all
@@ -276,7 +414,7 @@ export default function TermsPage() {
         factors outside the product.
       </p>
 
-      <h2 id="liability">14. Limitation of liability</h2>
+      <h2 id="liability">15. Limitation of liability</h2>
       <p>
         To the fullest extent the law allows, neither party is liable for
         indirect, incidental, special or consequential loss, or for lost profits,
@@ -292,7 +430,7 @@ export default function TermsPage() {
         including for death or personal injury caused by negligence, or for fraud.
       </p>
 
-      <h2 id="indemnity">15. Indemnity</h2>
+      <h2 id="indemnity">16. Indemnity</h2>
       <p>
         You will indemnify us against claims, damages and reasonable costs arising
         from your content, from your use of the service in breach of these terms,
@@ -301,7 +439,7 @@ export default function TermsPage() {
         platform&apos;s rules.
       </p>
 
-      <h2 id="termination">16. Term and termination</h2>
+      <h2 id="termination">17. Term and termination</h2>
       <p>
         These terms apply while you have access to {SITE.product}. Either party
         may terminate on written notice as set out in the order or pilot
@@ -311,11 +449,11 @@ export default function TermsPage() {
       <p>
         On termination your access ends. You may export your content before it
         ends, and we will help you do so on request. We delete workspace content
-        as described in section 7 of the <a href="/privacy">Privacy Policy</a>.
-        Sections 5, 6, 11, 12, 13, 14, 15 and 17 survive termination.
+        as described in section 8 of the <a href="/privacy">Privacy Policy</a>.
+        Sections 5, 6, 12, 13, 14, 15, 16 and 18 survive termination.
       </p>
 
-      <h2 id="governing-law">17. Governing law</h2>
+      <h2 id="governing-law">18. Governing law</h2>
       <p>
         These terms are governed by the laws of {SITE.jurisdiction}, without
         regard to conflict-of-laws rules. The parties submit to the exclusive
@@ -324,21 +462,12 @@ export default function TermsPage() {
         property or confidential information.
       </p>
 
-      <h2 id="changes">18. Changes</h2>
+      <h2 id="changes">19. Changes</h2>
       <p>
         We may update these terms. We will change the date at the top of this
         page, and where a change materially affects your rights we will tell
         account holders before it takes effect. Continuing to use {SITE.product}{" "}
         after that means you accept the updated terms.
-      </p>
-
-      <h2 id="contact">19. Contact</h2>
-      <p>
-        {SITE.legalEntity}
-        <br />
-        {SITE.address}
-        <br />
-        <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
       </p>
     </LegalPage>
   );

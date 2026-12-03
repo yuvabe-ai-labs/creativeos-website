@@ -6,7 +6,7 @@
  * Hand-rolled rather than zod: six fields do not justify a dependency.
  */
 
-export const PLANS = ["Creator", "Studio", "Custom", "Still deciding"] as const;
+export const PLANS = ["Starter", "Growth", "Pro", "Still deciding"] as const;
 
 export type Plan = (typeof PLANS)[number];
 

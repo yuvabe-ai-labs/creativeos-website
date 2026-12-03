@@ -1,5 +1,5 @@
 /**
- * The same four stages — script, images, video, review — inside one CreativeOS
+ * The same four stages — script, images, video, review — inside one Plenty
  * boundary. The dot runs the square on a 4.8s cycle and the review leg returns
  * as a solid arrow: the correction goes straight back without leaving the canvas.
  *
@@ -14,7 +14,7 @@ export function CanvasLoop() {
         </marker>
       </defs>
       <rect x="46" y="36" width="708" height="400" rx="30" fill="rgba(88,41,199,.04)" stroke="rgba(88,41,199,.35)" strokeWidth="2" />
-      <text x="84" y="76" style={{ fontWeight: "500", fontSize: "18px", letterSpacing: "3.9px" }} fill="#5829c7">CREATIVEOS</text>
+      <text x="84" y="76" style={{ fontWeight: "500", fontSize: "18px", letterSpacing: "3.9px" }} fill="#5829c7">PLENTY</text>
       <g fill="none" stroke="#9688c0" strokeWidth="3.4" strokeLinecap="round" strokeDasharray="2 14">
         <line x1="278" y1="170" x2="514" y2="170" />
         <line x1="560" y1="218" x2="560" y2="286" />

@@ -4,7 +4,7 @@ import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 /**
- * One half of a "today vs. CreativeOS" comparison — sections 01, 02 and 03.
+ * One half of a "today vs. Plenty" comparison — sections 01, 02 and 03.
  *
  * All three make the same argument in the same shape: a labelled dot, an
  * animated diagram that fills the remaining height, an optional figure, and a

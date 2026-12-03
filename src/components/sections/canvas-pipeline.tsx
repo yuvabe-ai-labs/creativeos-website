@@ -4,7 +4,7 @@ import { CanvasPipelinePanels } from "@/components/sections/canvas-pipeline-pane
 
 /*
   Section 04, redone to the `CreativeOS Pipeline` draft in design-reference/:
-  the today-vs-CreativeOS comparison cards (`ToolSprawl`, now retired from the
+  the today-vs-Plenty comparison cards (`ToolSprawl`, now retired from the
   page) gave way to three hover-expanding panels that walk the pipeline the
   cards only argued. Runs dark on the site's night ground — same staging as
   the workflow band, not v4's near-black — and the claim stays as the

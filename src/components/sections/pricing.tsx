@@ -1,108 +1,86 @@
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { Check, Star } from "lucide-react";
 
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
-import { CtaLink } from "@/components/site/cta-link";
-import {
-  DiagramFrame,
-  Section,
-  SectionHeading,
-} from "@/components/site/section";
-import { cn } from "@/lib/utils";
+import { Section, SectionHeading } from "@/components/site/section";
 
 /**
- * Reel allowances assume the 15-second Smart Render length. The source package
- * deck quoted 30–35 second reels at half these counts; halving the length
- * doubles what a month's credits buy, so Creator went 3 → 6 and Studio 8 → 16.
+ * The plans as the product's own Plans screen sells them (the "Plans" artboards
+ * of the Plenty product canvas): three monthly credit plans, priced before 18%
+ * GST, with the GST-inclusive total quoted underneath.
  *
- * Nothing in the product sells a subscription yet — there is no checkout, no
- * billing and no signup — so both priced plans lead to the pilot application
- * rather than a purchase flow that does not exist. Revisit these CTAs when
- * billing lands.
+ * Nothing on this site sells a subscription — there is no checkout here — so
+ * every plan leads to the pilot application with that plan preselected.
+ *
+ * The cards copy the app's plan-card interaction: exactly one card is raised.
+ * That is the popular plan at rest; hover or keyboard focus moves the raise to
+ * another card. It is pure CSS (`.plan-grid` / `.plan-card` in globals.css), so
+ * this stays a server component.
  */
 type Plan = {
   name: string;
   positioning: string;
-  price: string;
-  /** Omitted on the custom plan, which quotes no recurring figure. */
-  cadence?: string;
+  /** Monthly price in rupees, before GST. */
+  priceInr: number;
   features: readonly string[];
   cta: { label: string; href: string };
-  /** Draws the purple border and the "Most popular" flag. Exactly one plan. */
-  featured?: boolean;
+  /** Raised at rest and badged "Most popular". Exactly one plan. */
+  popular?: boolean;
 };
+
+const GST_RATE = 0.18;
+const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 
 const PLANS: readonly Plan[] = [
   {
-    name: "Creator",
-    positioning: "Create consistently.",
-    price: "₹5,599",
-    cadence: "/ month",
-    features: [
-      "25 static posts / month",
-      "6 reels / month (15 sec, Smart Render)",
-      "20,000 generation credits",
-      "1 brand workspace",
-      "1 user",
-      "Brand memory and the self-learning agent",
-      "Basic asset library and usage analytics",
-      "Email support",
-    ],
-    cta: { label: "Start with a pilot", href: "/pilot?plan=creator" },
+    name: "Starter",
+    positioning: "For a small team making a few campaigns a month.",
+    priceInr: 2999,
+    features: ["25,000 credits every month", "Renews monthly, cancel any time"],
+    cta: { label: "Start with a pilot", href: "/pilot?plan=starter" },
   },
   {
-    name: "Studio",
-    positioning: "Scale a content team.",
-    price: "₹14,199",
-    cadence: "/ month",
-    featured: true,
-    features: [
-      "60 static posts / month",
-      "16 reels / month (15 sec, Smart Render)",
-      "52,000 generation credits",
-      "4 brand workspaces",
-      "5 users",
-      "Everything in Creator, plus the approval workflow",
-      "Shared asset library and team usage analytics",
-      "Priority support",
-    ],
-    cta: { label: "Start with a pilot", href: "/pilot?plan=studio" },
+    name: "Growth",
+    positioning:
+      "For an agency running campaigns for several brands every month.",
+    priceInr: 9999,
+    popular: true,
+    features: ["80,000 credits every month", "Renews monthly, cancel any time"],
+    cta: { label: "Start with a pilot", href: "/pilot?plan=growth" },
   },
   {
-    name: "Custom",
-    positioning: "Run multiple client brands.",
-    price: "Let's talk",
+    name: "Pro",
+    positioning: "For a busy studio making videos and images for many brands.",
+    priceInr: 24999,
     features: [
-      "Tailored static-post volume",
-      "Tailored reel volume",
-      "Tailored generation credits",
-      "From 10 brand workspaces",
-      "From 15 users",
-      "Everything in Studio, plus advanced approval workflow",
-      "Per-brand and per-user analytics and credit controls",
-      "Priority support and onboarding",
+      "2,10,000 credits every month",
+      "Renews monthly, cancel any time",
     ],
-    cta: { label: "Talk to us", href: "/pilot?plan=custom" },
+    cta: { label: "Start with a pilot", href: "/pilot?plan=pro" },
   },
 ];
 
 function PlanCard({ plan }: { plan: Plan }) {
+  const total = Math.round(plan.priceInr * (1 + GST_RATE));
+
   return (
     <RevealItem className="h-full">
-      <DiagramFrame
-        className={cn(
-          "flex h-full flex-col p-7",
-          // The featured plan stands out by border colour alone. A drop shadow
-          // lifted it off the page harder than anything else on the site, which
-          // read as a different design language rather than emphasis.
-          plan.featured && "border-purple",
-        )}
+      <article
+        className="plan-card"
+        data-popular={plan.popular ? "" : undefined}
+        aria-label={`${plan.name} plan`}
       >
         <div className="flex items-center justify-between gap-3">
-          <h3 className="font-display m-0 text-[20px] leading-none font-semibold tracking-[-0.01em] text-ink">
+          <h3 className="font-display m-0 text-[20px] leading-none font-semibold tracking-[-0.02em] text-ink">
             {plan.name}
           </h3>
-          {plan.featured ? (
-            <span className="rounded-full bg-purple/10 px-2.5 py-1 text-[11px] leading-none font-medium tracking-[0.12em] text-purple uppercase">
+          {plan.popular ? (
+            <span className="inline-flex items-center gap-1 rounded-full border border-purple/30 px-2.5 py-1 text-[12px] leading-none font-medium text-purple">
+              <Star
+                className="size-3 fill-current"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
               Most popular
             </span>
           ) : null}
@@ -114,38 +92,35 @@ function PlanCard({ plan }: { plan: Plan }) {
 
         <div className="mt-6 flex items-baseline gap-1.5">
           <span className="font-display text-[34px] leading-none font-semibold tracking-[-0.03em] text-ink">
-            {plan.price}
+            ₹{inr.format(plan.priceInr)}
           </span>
-          {plan.cadence ? (
-            <span className="text-[14px] leading-none text-ink-soft">
-              {plan.cadence}
-            </span>
-          ) : null}
+          <span className="text-[14px] leading-none text-ink-soft">
+            / month
+          </span>
         </div>
+        <p className="mt-2 mb-0 text-[13px] leading-none text-ink-soft">
+          + GST · ₹{inr.format(total)} in all
+        </p>
 
-        <CtaLink
-          href={plan.cta.href}
-          tone={plan.featured ? "solid" : "outline"}
-          className="mt-6 w-full justify-center"
-        >
+        <Link href={plan.cta.href} className="plan-cta">
           {plan.cta.label}
-        </CtaLink>
+        </Link>
 
-        <ul className="mt-7 flex list-none flex-col gap-3 border-t border-line p-0 pt-7">
+        <ul className="mt-6 flex list-none flex-col gap-3 border-t border-line p-0 pt-6">
           {plan.features.map((feature) => (
             <li key={feature} className="flex items-start gap-2.5">
               <Check
                 className="mt-[3px] size-4 flex-none text-purple"
-                strokeWidth={2.4}
+                strokeWidth={1.5}
                 aria-hidden="true"
               />
-              <span className="text-[14px] leading-[21px] text-ink-muted">
+              <span className="text-[15px] leading-[22px] text-ink-muted">
                 {feature}
               </span>
             </li>
           ))}
         </ul>
-      </DiagramFrame>
+      </article>
     </RevealItem>
   );
 }
@@ -164,16 +139,17 @@ export function Pricing() {
           </SectionHeading>
         </Reveal>
 
-        <RevealGroup className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {/* `pt-3` is headroom for the raised card's 12px lift. */}
+        <RevealGroup className="plan-grid mt-10 grid grid-cols-1 gap-5 pt-3 md:grid-cols-3">
           {PLANS.map((plan) => (
             <PlanCard key={plan.name} plan={plan} />
           ))}
         </RevealGroup>
 
         <Reveal delay={0.08}>
-          <p className="mt-8 mb-0 text-[14px] leading-[21px] text-ink-soft">
-            Annual billing saves 10%. Prices are in INR and exclude applicable
-            taxes.
+          <p className="mx-auto mt-8 mb-0 max-w-[62ch] text-center text-[13px] leading-[20px] text-ink-soft">
+            Prices are before 18% GST. Plans renew every month until you
+            cancel. Cancel any time; your plan works until the paid month ends.
           </p>
         </Reveal>
       </div>
