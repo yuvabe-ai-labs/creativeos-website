@@ -9,7 +9,7 @@ export function ContextCost() {
     <Section index="01" eyebrow="The hidden cost of AI production" className="bg-white">
       <div>
         <Reveal>
-          <SectionHeading className="max-w-[20ch]">
+          <SectionHeading>
             Every new creative still starts from scratch.
           </SectionHeading>
           <SectionLede>

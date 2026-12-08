@@ -45,12 +45,12 @@ export function ComparisonCard({
     <RevealItem className="flex flex-col">
       <div className="flex items-center gap-2.5">
         <span
-          className={cn("size-2 rounded-full", isProduct ? "bg-purple" : "bg-ink-faint")}
+          className={cn("size-2 rounded-full", isProduct ? "bg-brand" : "bg-ink-faint")}
         />
         <span
           className={cn(
             "text-[16px] leading-[1.3] font-semibold",
-            isProduct ? "text-purple-deep" : "text-ink-muted",
+            isProduct ? "text-brand-deep" : "text-ink-muted",
           )}
         >
           {title}
@@ -67,8 +67,8 @@ export function ComparisonCard({
         <div className="mt-4 flex items-baseline justify-center gap-2 border-t border-line pt-3.5">
           <span
             className={cn(
-              "font-display text-[26px] leading-none font-semibold tracking-[-0.02em]",
-              isProduct ? "text-purple" : "text-ink",
+              "font-display text-[26px] leading-none font-bold tracking-[-0.02em]",
+              isProduct ? "text-brand" : "text-ink",
             )}
           >
             {stat.value}
@@ -107,7 +107,7 @@ function VersusDivider() {
           deliberate break, and the purple marks it as ours rather than as
           incidental furniture. No tracking — it fights optical centring in a
           circle this small. */}
-      <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-white text-[11px] leading-none font-semibold text-purple">
+      <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-white text-[11px] leading-none font-semibold text-brand">
         VS
       </span>
       <span className="h-px w-full flex-1 bg-line md:h-auto md:w-px" />

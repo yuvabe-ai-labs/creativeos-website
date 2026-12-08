@@ -11,7 +11,7 @@ export function Hero() {
       className="relative overflow-hidden border-b border-line bg-white"
       style={{
         backgroundImage: [
-          "radial-gradient(60% 52% at 86% 16%, rgba(150,136,192,.24) 0%, rgba(150,136,192,0) 100%)",
+          "radial-gradient(60% 52% at 86% 16%, rgba(77,137,255,.24) 0%, rgba(77,137,255,0) 100%)",
           "radial-gradient(48% 42% at 8% 88%, rgba(255,202,45,.16) 0%, rgba(255,202,45,0) 100%)",
           "radial-gradient(40% 36% at 40% 4%, rgba(148,219,228,.16) 0%, rgba(148,219,228,0) 100%)",
         ].join(","),
@@ -41,13 +41,13 @@ export function Hero() {
           </RevealItem>
 
           <RevealItem>
-            <h1 className="font-display m-0 max-w-[17ch] text-[clamp(2.5rem,4.6vw,4.1rem)] leading-[1.04] font-normal tracking-[-0.03em] text-ink">
+            <h1 className="font-display m-0 max-w-[17ch] text-[clamp(2.5rem,4.6vw,4.1rem)] leading-[1.04] font-bold tracking-[-0.03em] text-ink">
               Produce D2C content at the speed of the{" "}
               <span className="whitespace-nowrap">
               <span
                 className="inline-block pb-[0.04em]"
                 style={{
-                  backgroundImage: "linear-gradient(#5829c7,#5829c7)",
+                  backgroundImage: "linear-gradient(#0057ff,#0057ff)",
                   backgroundRepeat: "no-repeat",
                   backgroundSize: "100% .12em",
                   backgroundPosition: "0 90%",
@@ -77,7 +77,7 @@ export function Hero() {
 
           <RevealItem className="mt-7">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-[9px]">
-              <span className="size-1.5 rounded-full bg-purple" />
+              <span className="size-1.5 rounded-full bg-brand" />
               <span className="text-[13px] leading-[1.4] font-medium text-ink-muted">
                 Up to 4x faster production
               </span>
@@ -132,8 +132,8 @@ export function Hero() {
             <div className="absolute top-1/2 right-4 w-[26px] -translate-y-[55px]">
               <div className="relative flex h-[110px] items-center justify-center">
                 {[
-                  { color: "rgba(115,67,227,0.55)", delay: "1.85s" },
-                  { color: "rgba(150,136,192,0.45)", delay: "1.98s" },
+                  { color: "rgba(77,137,255,0.55)", delay: "1.85s" },
+                  { color: "rgba(77,137,255,0.45)", delay: "1.98s" },
                   { color: "rgba(182,169,216,0.35)", delay: "2.11s" },
                 ].map((ring) => (
                   <span
@@ -147,7 +147,7 @@ export function Hero() {
                   />
                 ))}
                 <span
-                  className="relative size-[26px] rounded-full bg-[linear-gradient(135deg,#7343e3,#4c24ab)] shadow-[0_0_18px_rgba(88,41,199,0.5)]"
+                  className="relative size-[26px] rounded-full bg-[linear-gradient(135deg,#4d89ff,#0046cc)] shadow-[0_0_18px_rgba(0,87,255,0.5)]"
                   style={{
                     animation: "cospulse 3.2s ease-out infinite",
                     animationDelay: "1.85s",

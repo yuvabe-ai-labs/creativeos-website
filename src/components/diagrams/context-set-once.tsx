@@ -62,7 +62,7 @@ export function ContextSetOnce() {
   return (
     <svg viewBox="91 0 600 342" className="block h-auto w-full" aria-hidden="true">
       {/* Tracks: the row, then the three routes out of the junction. */}
-      <g fill="none" stroke="#c3c9d4" strokeWidth="3" strokeDasharray="2 14" strokeLinecap="round">
+      <g fill="none" stroke="#c5cbdc" strokeWidth="3" strokeDasharray="2 14" strokeLinecap="round">
         <path d="M110,60 H470" />
         {REELS.map((reel) => (
           <path key={reel.label} d={reel.route} />
@@ -107,7 +107,7 @@ export function ContextSetOnce() {
           d={reel.route}
           pathLength="100"
           fill="none"
-          stroke="#5829c7"
+          stroke="#0057ff"
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray="100 100"
@@ -120,7 +120,7 @@ export function ContextSetOnce() {
       <path
         d="M110,60 H470"
         fill="none"
-        stroke="#5829c7"
+        stroke="#0057ff"
         strokeWidth="4.5"
         strokeLinecap="round"
         strokeDasharray="14 900"
@@ -132,7 +132,7 @@ export function ContextSetOnce() {
           key={reel.label}
           d={reel.route}
           fill="none"
-          stroke="#5829c7"
+          stroke="#0057ff"
           strokeWidth="5"
           strokeLinecap="round"
           strokeDasharray="14 900"
@@ -179,14 +179,14 @@ export function ContextSetOnce() {
       {/* The junction — context assembled once, and the moment the whole card
           is about. Deliberately larger than the chips: this is the product
           idea, not another input. */}
-      <circle cx={JUNCTION_X} cy={ROW_Y} r="8.5" fill="#5829c7" />
-      <circle cx={JUNCTION_X} cy={ROW_Y} r="15" fill="none" stroke="rgba(88,41,199,.35)" strokeWidth="2" />
+      <circle cx={JUNCTION_X} cy={ROW_Y} r="8.5" fill="#0057ff" />
+      <circle cx={JUNCTION_X} cy={ROW_Y} r="15" fill="none" stroke="rgba(0,87,255,.35)" strokeWidth="2" />
       <circle
         cx={JUNCTION_X}
         cy={ROW_Y}
         r="15"
         fill="none"
-        stroke="rgba(88,41,199,.5)"
+        stroke="rgba(0,87,255,.5)"
         strokeWidth="2"
         style={{ transformBox: "fill-box", transformOrigin: "center", animation: `cosringP ${CYCLE} linear infinite` }}
       />
@@ -194,7 +194,7 @@ export function ContextSetOnce() {
       {/* Sits 32 units under the path, level with the other card's first-row
           caption — the two say "Context set once" at the same height, and only
           that card goes on to say it twice more. */}
-      <RowCaption x={290} y={92} text="Context set once" color="#9688c0" />
+      <RowCaption x={290} y={92} text="Context set once" color="#4d89ff" />
 
       {REELS.map((reel) => (
         <g key={reel.label}>
@@ -204,12 +204,12 @@ export function ContextSetOnce() {
             width="118"
             height="48"
             rx="10"
-            fill="rgba(88,41,199,.04)"
-            stroke="#c3c9d4"
+            fill="rgba(0,87,255,.04)"
+            stroke="#c5cbdc"
             strokeWidth="2"
             style={{ animation: `cosflashP ${CYCLE} linear infinite` }}
           />
-          <text x="609" y={reel.y + 30} textAnchor="middle" style={{ fontWeight: "500", fontSize: "18px" }} fill="#6b7280">
+          <text x="609" y={reel.y + 30} textAnchor="middle" style={{ fontWeight: "500", fontSize: "18px" }} fill="#5b6282">
             {reel.label}
           </text>
           <g style={{ animation: `costickP ${CYCLE} linear infinite` }}>

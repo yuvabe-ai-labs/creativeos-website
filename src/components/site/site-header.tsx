@@ -1,9 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { CtaLink } from "@/components/site/cta-link";
+import { PlentyWordmark } from "@/components/site/plenty-wordmark";
 import { SiteNavToggle } from "@/components/site/site-nav-toggle";
-import { cn } from "@/lib/utils";
 
 /*
   Hrefs are root-relative (`/#workflow`, not `#workflow`) so the links resolve
@@ -15,40 +14,16 @@ const NAV = [
   { label: "Pricing", href: "/#pricing" },
 ];
 
-type SiteHeaderProps = {
-  /** `dark` sits the header on the night hero; `light` is the default chrome. */
-  tone?: "light" | "dark";
-};
-
-export function SiteHeader({ tone = "light" }: SiteHeaderProps) {
-  const dark = tone === "dark";
-
+export function SiteHeader() {
   return (
     <header
-      className={cn(
-        // `relative` anchors the phone nav sheet, which drops from the bar's
-        // underside rather than covering the page.
-        "relative sticky top-0 z-40 border-b backdrop-blur-[10px]",
-        dark ? "border-white/10 bg-night/85" : "border-line bg-canvas/92",
-      )}
+      // `relative` anchors the phone nav sheet, which drops from the bar's
+      // underside rather than covering the page.
+      className="relative sticky top-0 z-40 border-b border-line bg-white/92 backdrop-blur-[10px]"
     >
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-5 sm:h-[72px] sm:gap-6 sm:px-8">
-        {/* The brush-script wordmark, cut from the brand artwork in two
-            colours: white for the night hero, ink for the light chrome.
-            576×278 source, shown ~2× down for sharp edges on retina. */}
         <Link href="/" className="flex shrink-0 items-center">
-          <Image
-            src={
-              dark
-                ? "/assets/plenty-wordmark-white.png"
-                : "/assets/plenty-wordmark-ink.png"
-            }
-            alt="Plenty"
-            width={576}
-            height={278}
-            loading="eager"
-            className="block h-8 w-auto sm:h-9"
-          />
+          <PlentyWordmark className="h-8 w-[66px] sm:h-9 sm:w-[75px]" />
         </Link>
 
         <nav className="flex items-center gap-5 sm:gap-[30px]">
@@ -60,12 +35,7 @@ export function SiteHeader({ tone = "light" }: SiteHeaderProps) {
               <Anchor
                 key={item.label}
                 href={item.href}
-                className={cn(
-                  "hidden text-[14px] leading-none font-medium sm:inline",
-                  dark
-                    ? "text-white/65 hover:text-white"
-                    : "text-ink-muted hover:text-ink",
-                )}
+                className="hidden text-[15px] leading-none font-medium text-ink hover:text-brand sm:inline"
               >
                 {item.label}
               </Anchor>
@@ -81,15 +51,12 @@ export function SiteHeader({ tone = "light" }: SiteHeaderProps) {
           <CtaLink
             href="/pilot"
             size="compact"
-            className={cn(
-              "px-3 py-2.5 text-[13px] max-sm:gap-0 max-sm:[&>svg]:hidden sm:px-[18px] sm:py-[10px] sm:text-[14px]",
-              dark && "rounded-full bg-yellow text-ink hover:bg-[#ffd75c]",
-            )}
+            className="rounded-full px-3 py-2.5 text-[13px] max-sm:gap-0 max-sm:[&>svg]:hidden sm:px-5 sm:py-[11px] sm:text-[14px]"
           >
             <span className="sm:hidden">Start a Pilot</span>
             <span className="hidden sm:inline">Start with a Pilot</span>
           </CtaLink>
-          <SiteNavToggle items={NAV} dark={dark} />
+          <SiteNavToggle items={NAV} />
         </nav>
       </div>
     </header>

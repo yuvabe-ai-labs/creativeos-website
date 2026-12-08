@@ -44,7 +44,7 @@ const QUESTIONS = [
 
 export function Faq() {
   return (
-    <Section index="07" eyebrow="Questions">
+    <Section index="07" eyebrow="Questions" shapes="faq">
       {/*
         The source used independent <details> elements, so each row opens on its
         own — `type="multiple"` reproduces that. The 1px gap over a grey backdrop
@@ -61,7 +61,7 @@ export function Faq() {
         >
           {QUESTIONS.map(({ q, a }) => (
             <AccordionItem key={q} value={q} className="border-b-0 bg-white not-last:border-b-0">
-              <AccordionTrigger className="rounded-none px-[26px] py-[22px] text-[16px] leading-6 font-semibold text-ink hover:no-underline">
+              <AccordionTrigger className="rounded-none px-[26px] py-[22px] text-[16px] leading-6 font-semibold text-ink hover:no-underline **:data-[slot=accordion-trigger-icon]:text-brand">
                 {q}
               </AccordionTrigger>
               <AccordionContent className="max-w-[70ch] px-[26px] pt-0 pb-[22px] text-[15px] leading-[23px] text-ink-soft">

@@ -5,8 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ---------------------------------------------------------------------------
-   Plenty design tokens
-   Ported from the Design Canvas source (design-reference/.../CreativeOS Home v2).
+   Plenty design tokens — v1
+   Colour system from the "Light shapes — primary as lines and shapes" board:
+   one blue primary (`brand`) carried as fills, lines and shapes on white
+   bands, one sun-yellow accent (`sun`) for dots, underlines and the popular
+   plan, and navy-tinted neutrals.
    The SVG diagrams reference these same hex values literally, so keep the two
    in sync when either changes.
    --------------------------------------------------------------------------- */
@@ -16,7 +19,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-heading: var(--font-clash-display);
+  --font-heading: var(--font-bricolage);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -56,34 +59,41 @@
 }
 
 @theme {
-  --font-display: var(--font-clash-display);
-  --font-sans: var(--font-gilroy);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-inter);
 
-  /* Text */
-  --color-ink: #111827;
-  --color-ink-muted: #374151;
-  --color-ink-soft: #6b7280;
-  --color-ink-faint: #9ca3af;
+  /* Text. `ink-soft` is the board's "muted" — ledes, eyebrows, captions.
+     `ink-muted` sits a step darker for running copy that must hold up over
+     the tinted bands. */
+  --color-ink: #0c1230;
+  --color-ink-muted: #3d4466;
+  --color-ink-soft: #5b6282;
+  --color-ink-faint: #9ca1b8;
 
   /* Brand */
-  --color-purple: #5829c7;
-  --color-purple-deep: #4c24ab;
-  --color-lavender: #9688c0;
-  --color-yellow: #ffca2d;
+  --color-brand: #0057ff;
+  --color-brand-deep: #0046cc;
+  /* The primary lifted toward white — gradient mid-stops, comet heads and
+     product-side annotations, where full brand would shout. */
+  --color-brand-soft: #4d89ff;
+  --color-sun: #ffca2d;
   --color-flame: #f04e28;
   --color-flame-deep: #8a2e18;
-  /* The amber the capsule sets CREATE in — dark enough to read on its own
-     pale cloud, where #e3a900 is not. Was an unnamed literal. */
-  --color-amber-deep: #b08400;
+  /* Sky: the CREATE half of the "how it works" capsule, where LEARN is brand.
+     A lighter, greener neighbour of the brand blue (hue ~199° against 220°),
+     so the loop reads as one colour deepening from making into learning
+     rather than two colours competing. `sky-deep` sets the CREATE label,
+     since full sky is too light to read as text on its own pale cloud. */
+  --color-sky: #0ea5e9;
+  --color-sky-deep: #0284c7;
 
   /* Surfaces + rules */
-  --color-canvas: #fcfcfd;
-  --color-surface: #f8f8fa;
-  --color-night: #140f2b;
-  --color-line: #e5e7eb;
-  --color-line-strong: #d1d5db;
-  --color-rule: #c3c9d4;
-  --color-steel: #aab1bf;
+  --color-canvas: #ffffff;
+  --color-surface: #f7f8fc;
+  --color-line: #e1e4ef;
+  --color-line-strong: #d5d9e3;
+  --color-rule: #c5cbdc;
+  --color-steel: #aeb4c8;
 
   /* The source hides the hero visual below 1080px; `hero:` is its inverse. */
   --breakpoint-hero: 1081px;
@@ -94,10 +104,10 @@
    viewBox width in a different frame. What is held constant is the RENDERED
    size, which is the only thing the eye compares across sections.
 
-     group heading  ~13px rendered  caps, 0.22em tracking, 500, --color-purple
+     group heading  ~13px rendered  caps, 0.22em tracking, 500, --color-brand
      item label     ~14px rendered  sentence case, no tracking, 500, ink-soft
      annotation     ~14px rendered  sentence case, 1px tracking, 500,
-                                    ink-faint (muted side) / lavender (product)
+                                    ink-faint (muted side) / brand-soft (product)
 
    Caps mark a heading, never an item. Anything else is a deliberate exception
    and should say why.
@@ -230,7 +240,7 @@
    One lit dot runs the capsule perimeter on a 12s cycle. `cosloopW` moves it
    and `cosloopTrail` draws the stroke in behind it; both take their colour from
    a vertical gradient across the capsule, so the amber CREATE half becomes the
-   purple LEARN half through the end caps — the dot itself changes colour as it
+   brand-blue LEARN half through the end caps — the dot itself changes colour as it
    rounds them. `cosstage1`-`cosstage6` latch each marker as the dot arrives.
 
    THE DOT NEVER STOPS. It travels the full 12s cycle without a hold, and the
@@ -251,7 +261,7 @@
 @keyframes cosloopTrail {
   0%,
   88% {
-    opacity: 0.85;
+    opacity: 1;
   }
   99%,
   100% {
@@ -329,93 +339,95 @@
    12s boundary, and after one pass would simply stay lit forever.
 
    Percentages are the dot's arrival times, derived from the path geometry.
-   Stages 1-4 are the CREATE half (amber), 5-6 the LEARN half (purple). */
+   Stages 1-4 are the CREATE half (sky), 5-6 the LEARN half (brand). */
 @keyframes cosstage1 {
-  0%, 0.833% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
-  1.033% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0%, 0.833% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  1.033% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1.35); }
   2.733% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
+  88% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 @keyframes cosstage2 {
-  0%, 12.083% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
-  12.283% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0%, 12.083% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  12.283% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1.35); }
   13.983% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
+  88% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 @keyframes cosstage3 {
-  0%, 23.333% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
-  23.533% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0%, 23.333% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  23.533% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1.35); }
   25.233% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
+  88% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 @keyframes cosstage4 {
-  0%, 34.583% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
-  34.783% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0%, 34.583% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  34.783% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1.35); }
   36.483% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
+  88% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 @keyframes cosstage5 {
-  0%, 60.25% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
-  60.45% { fill: #5829c7; stroke: #5829c7; transform: scale(1.35); }
+  0%, 60.25% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  60.45% { fill: #0057ff; stroke: #0057ff; transform: scale(1.35); }
   62.15% { transform: scale(1); }
-  88% { fill: #5829c7; stroke: #5829c7; transform: scale(1); }
-  99%, 100% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
+  88% { fill: #0057ff; stroke: #0057ff; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 @keyframes cosstage6 {
-  0%, 75.583% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
-  75.783% { fill: #5829c7; stroke: #5829c7; transform: scale(1.35); }
+  0%, 75.583% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  75.783% { fill: #0057ff; stroke: #0057ff; transform: scale(1.35); }
   77.483% { transform: scale(1); }
-  88% { fill: #5829c7; stroke: #5829c7; transform: scale(1); }
-  99%, 100% { fill: #fff; stroke: #aab1bf; transform: scale(1); }
+  88% { fill: #0057ff; stroke: #0057ff; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 /* The same six latches for the capsule's dark tone: identical arrival times,
-   but the resting marker is a night disc and the LEARN half lights in the
-   brighter #7343e3, which #5829c7 is too dark to read on the night ground. */
+   but the resting marker is a navy disc and the LEARN half lights in the
+   brighter #4d89ff, which #0057ff is too dark to read on a navy ground;
+   CREATE lights the lighter #38bdf8 for the same reason.
+   Nothing on the site uses the dark tone in v1; it is kept for the tuner. */
 @keyframes cosstage1d {
-  0%, 0.833% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  1.033% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0%, 0.833% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  1.033% { fill: #38bdf8; stroke: #0ea5e9; transform: scale(1.35); }
   2.733% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #38bdf8; stroke: #0ea5e9; transform: scale(1); }
+  99%, 100% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
 }
 @keyframes cosstage2d {
-  0%, 12.083% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  12.283% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0%, 12.083% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  12.283% { fill: #38bdf8; stroke: #0ea5e9; transform: scale(1.35); }
   13.983% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #38bdf8; stroke: #0ea5e9; transform: scale(1); }
+  99%, 100% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
 }
 @keyframes cosstage3d {
-  0%, 23.333% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  23.533% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0%, 23.333% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  23.533% { fill: #38bdf8; stroke: #0ea5e9; transform: scale(1.35); }
   25.233% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #38bdf8; stroke: #0ea5e9; transform: scale(1); }
+  99%, 100% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
 }
 @keyframes cosstage4d {
-  0%, 34.583% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  34.783% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0%, 34.583% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  34.783% { fill: #38bdf8; stroke: #0ea5e9; transform: scale(1.35); }
   36.483% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #38bdf8; stroke: #0ea5e9; transform: scale(1); }
+  99%, 100% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
 }
 @keyframes cosstage5d {
-  0%, 60.25% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  60.45% { fill: #7343e3; stroke: #7343e3; transform: scale(1.35); }
+  0%, 60.25% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  60.45% { fill: #4d89ff; stroke: #4d89ff; transform: scale(1.35); }
   62.15% { transform: scale(1); }
-  88% { fill: #7343e3; stroke: #7343e3; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #4d89ff; stroke: #4d89ff; transform: scale(1); }
+  99%, 100% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
 }
 @keyframes cosstage6d {
-  0%, 75.583% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  75.783% { fill: #7343e3; stroke: #7343e3; transform: scale(1.35); }
+  0%, 75.583% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  75.783% { fill: #4d89ff; stroke: #4d89ff; transform: scale(1.35); }
   77.483% { transform: scale(1); }
-  88% { fill: #7343e3; stroke: #7343e3; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #4d89ff; stroke: #4d89ff; transform: scale(1); }
+  99%, 100% { fill: #141b3d; stroke: rgba(255,255,255,.35); transform: scale(1); }
 
 }
 /* --- upright capsule (workflow-capsule-loop-stacked) -----------------------
@@ -437,6 +449,9 @@
    That leaves the arrivals, which are a property of where the stages sit:
    evenly at 0/14/28/42/56/70% of the cycle, baked below because a latch must
    run to an absolute reset (see the note above cosstage1).
+
+   Light tone, matching the wide capsule's `cosstage1`-`6`: markers rest as
+   white discs on a steel edge, CREATE lights sky, LEARN lights brand.
    -------------------------------------------------------------------------- */
 @keyframes cosloopV {
   0% { stroke-dashoffset: 0; }
@@ -449,46 +464,46 @@
   100% { stroke-dashoffset: 0; }
 }
 @keyframes cosstageV1 {
-  0% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  0.2% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  0.2% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1.35); }
   1.9% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 @keyframes cosstageV2 {
-  0%, 14% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  14.2% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0%, 14% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  14.2% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1.35); }
   15.9% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 @keyframes cosstageV3 {
-  0%, 28% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  28.2% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0%, 28% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  28.2% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1.35); }
   29.9% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 @keyframes cosstageV4 {
-  0%, 42% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  42.2% { fill: #ffca2d; stroke: #e3a900; transform: scale(1.35); }
+  0%, 42% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  42.2% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1.35); }
   43.9% { transform: scale(1); }
-  88% { fill: #ffca2d; stroke: #e3a900; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #0ea5e9; stroke: #0284c7; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 @keyframes cosstageV5 {
-  0%, 56% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  56.2% { fill: #7343e3; stroke: #7343e3; transform: scale(1.35); }
+  0%, 56% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  56.2% { fill: #0057ff; stroke: #0057ff; transform: scale(1.35); }
   57.9% { transform: scale(1); }
-  88% { fill: #7343e3; stroke: #7343e3; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #0057ff; stroke: #0057ff; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 @keyframes cosstageV6 {
-  0%, 70% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
-  70.2% { fill: #7343e3; stroke: #7343e3; transform: scale(1.35); }
+  0%, 70% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
+  70.2% { fill: #0057ff; stroke: #0057ff; transform: scale(1.35); }
   71.9% { transform: scale(1); }
-  88% { fill: #7343e3; stroke: #7343e3; transform: scale(1); }
-  99%, 100% { fill: #1a1237; stroke: rgba(255,255,255,.35); transform: scale(1); }
+  88% { fill: #0057ff; stroke: #0057ff; transform: scale(1); }
+  99%, 100% { fill: #fff; stroke: #aeb4c8; transform: scale(1); }
 }
 
 /* --- sequenced hops (comparison cards) ------------------------------------
@@ -552,22 +567,22 @@
 
 /* An output box lighting up as a dot lands, in the muted "today" grey. Each
    of the serpentine's three reels carries its own `animation-delay` to place
-   the flash on that row's arrival; `cosflashP` below is the purple twin. */
+   the flash on that row's arrival; `cosflashP` below is the brand twin. */
 @keyframes cosflashG {
   0%,
   31% {
-    fill: rgba(107, 114, 128, 0.04);
-    stroke: #c3c9d4;
+    fill: rgba(91, 98, 130, 0.04);
+    stroke: #c5cbdc;
   }
   34%,
   45% {
-    fill: rgba(107, 114, 128, 0.16);
-    stroke: #6b7280;
+    fill: rgba(91, 98, 130, 0.16);
+    stroke: #5b6282;
   }
   56%,
   100% {
-    fill: rgba(107, 114, 128, 0.04);
-    stroke: #c3c9d4;
+    fill: rgba(91, 98, 130, 0.04);
+    stroke: #c5cbdc;
   }
 }
 /* --- the serpentine re-setup (section 01, left card) -----------------------
@@ -701,13 +716,13 @@
 @keyframes cosflashP {
   0%,
   73% {
-    fill: rgba(88, 41, 199, 0.04);
-    stroke: #c3c9d4;
+    fill: rgba(0, 87, 255, 0.04);
+    stroke: #c5cbdc;
   }
   78%,
   100% {
-    fill: rgba(88, 41, 199, 0.16);
-    stroke: #5829c7;
+    fill: rgba(0, 87, 255, 0.16);
+    stroke: #0057ff;
   }
 }
 @keyframes costickP {
@@ -721,7 +736,7 @@
   }
 }
 
-/* Each chip snaps purple the instant the dot reaches it, gives a short pop,
+/* Each chip snaps to its colour the instant the dot reaches it, gives a short pop,
    then holds until the cycle restarts.
 
    The fill is a hard switch rather than a ramp: an earlier version faded in
@@ -754,9 +769,9 @@
 }
 @keyframes cosdKF3 {
   0%, 10.833% { fill: #fff; transform: scale(1); }
-  11.033% { fill: #5829c7; transform: scale(1.5); }
+  11.033% { fill: #0057ff; transform: scale(1.5); }
   12.733% { transform: scale(1); }
-  100% { fill: #5829c7; transform: scale(1); }
+  100% { fill: #0057ff; transform: scale(1); }
 }
 @keyframes cosdKF4 {
   0%, 37.925% { fill: #fff; transform: scale(1); }
@@ -778,9 +793,9 @@
 }
 @keyframes cosdKF7 {
   0%, 48.536% { fill: #fff; transform: scale(1); }
-  48.736% { fill: #5829c7; transform: scale(1.5); }
+  48.736% { fill: #0057ff; transform: scale(1.5); }
   50.436% { transform: scale(1); }
-  100% { fill: #5829c7; transform: scale(1); }
+  100% { fill: #0057ff; transform: scale(1); }
 }
 @keyframes cosdKF8 {
   0%, 75.629% { fill: #fff; transform: scale(1); }
@@ -802,9 +817,9 @@
 }
 @keyframes cosdKF11 {
   0%, 86.239% { fill: #fff; transform: scale(1); }
-  86.439% { fill: #5829c7; transform: scale(1.5); }
+  86.439% { fill: #0057ff; transform: scale(1.5); }
   88.139% { transform: scale(1); }
-  100% { fill: #5829c7; transform: scale(1); }
+  100% { fill: #0057ff; transform: scale(1); }
 }
 @keyframes cosChipPulse {
   0% {
@@ -857,9 +872,9 @@
 }
 @keyframes cosdKP3 {
   0%, 32.511% { fill: #fff; transform: scale(1); }
-  33.211% { fill: #5829c7; transform: scale(1.5); }
+  33.211% { fill: #0057ff; transform: scale(1.5); }
   38.211% { transform: scale(1); }
-  100% { fill: #5829c7; transform: scale(1); }
+  100% { fill: #0057ff; transform: scale(1); }
 }
 
 
@@ -1000,67 +1015,67 @@
 /* shadcn/ui token surface, retuned to the Plenty palette so any component
    pulled from the registry later lands on-brand by default. */
 :root {
-  --background: #fcfcfd;
-  --foreground: #111827;
+  --background: #ffffff;
+  --foreground: #0c1230;
   --card: #ffffff;
-  --card-foreground: #111827;
+  --card-foreground: #0c1230;
   --popover: #ffffff;
-  --popover-foreground: #111827;
-  --primary: #5829c7;
+  --popover-foreground: #0c1230;
+  --primary: #0057ff;
   --primary-foreground: #ffffff;
-  --secondary: #f8f8fa;
-  --secondary-foreground: #111827;
-  --muted: #f8f8fa;
-  --muted-foreground: #6b7280;
-  --accent: #f8f8fa;
-  --accent-foreground: #111827;
+  --secondary: #f7f8fc;
+  --secondary-foreground: #0c1230;
+  --muted: #f7f8fc;
+  --muted-foreground: #5b6282;
+  --accent: #f7f8fc;
+  --accent-foreground: #0c1230;
   --destructive: #f04e28;
-  --border: #e5e7eb;
-  --input: #e5e7eb;
-  --ring: #5829c7;
-  --chart-1: #5829c7;
-  --chart-2: #9688c0;
+  --border: #e1e4ef;
+  --input: #e1e4ef;
+  --ring: #0057ff;
+  --chart-1: #0057ff;
+  --chart-2: #4d89ff;
   --chart-3: #ffca2d;
-  --chart-4: #aab1bf;
+  --chart-4: #aeb4c8;
   --chart-5: #f04e28;
   --radius: 0.75rem;
-  --sidebar: #fcfcfd;
-  --sidebar-foreground: #111827;
-  --sidebar-primary: #5829c7;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0c1230;
+  --sidebar-primary: #0057ff;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f8f8fa;
-  --sidebar-accent-foreground: #111827;
-  --sidebar-border: #e5e7eb;
-  --sidebar-ring: #5829c7;
+  --sidebar-accent: #f7f8fc;
+  --sidebar-accent-foreground: #0c1230;
+  --sidebar-border: #e1e4ef;
+  --sidebar-ring: #0057ff;
 }
 
 .dark {
-  --background: #140f2b;
+  --background: #0c1230;
   --foreground: #ffffff;
-  --card: #1a1237;
+  --card: #141b3d;
   --card-foreground: #ffffff;
-  --popover: #1a1237;
+  --popover: #141b3d;
   --popover-foreground: #ffffff;
-  --primary: #9688c0;
-  --primary-foreground: #140f2b;
-  --secondary: #241a49;
+  --primary: #4d89ff;
+  --primary-foreground: #0c1230;
+  --secondary: #1c2550;
   --secondary-foreground: #ffffff;
-  --muted: #241a49;
+  --muted: #1c2550;
   --muted-foreground: rgba(255, 255, 255, 0.55);
-  --accent: #241a49;
+  --accent: #1c2550;
   --accent-foreground: #ffffff;
   --destructive: #f04e28;
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.15);
-  --ring: #9688c0;
-  --sidebar: #1a1237;
+  --ring: #4d89ff;
+  --sidebar: #141b3d;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #9688c0;
-  --sidebar-primary-foreground: #140f2b;
-  --sidebar-accent: #241a49;
+  --sidebar-primary: #4d89ff;
+  --sidebar-primary-foreground: #0c1230;
+  --sidebar-accent: #1c2550;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #9688c0;
+  --sidebar-ring: #4d89ff;
 }
 
 @layer base {
@@ -1079,8 +1094,8 @@
   }
 
   ::selection {
-    background: #e4f2cf;
-    color: #111827;
+    background: #ccddff;
+    color: #0c1230;
   }
 
   input,
@@ -1092,14 +1107,15 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--color-purple);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 }
 
 /* Long-form prose for the legal pages. The marketing page has no body-copy
-   treatment to borrow, so this defines one: a 70ch measure, Clash Display for
-   headings, and enough vertical rhythm that a dense policy stays readable. */
+   treatment to borrow, so this defines one: a 70ch measure, Bricolage
+   Grotesque for headings, and enough vertical rhythm that a dense policy
+   stays readable. */
 @layer components {
   /* The one framed surface on the site. A hairline and a 1px edge-shadow —
      enough to separate a panel from the page, not enough to lift it off it.
@@ -1107,7 +1123,31 @@
      in one place rather than eight hand-rolled shadows. */
   .panel {
     @apply rounded-[16px] border border-line bg-white;
-    box-shadow: 0 1px 2px rgba(11, 15, 25, 0.04);
+    box-shadow: 0 1px 2px rgba(12, 18, 48, 0.04);
+  }
+
+  /* The band ground every section stands on: white, breathing to a 4% brand
+     tint just past the middle, back to white at the rule. Adjacent bands meet
+     white-to-white, so the hairline between them is what separates them. */
+  .band-wash {
+    background-color: #fff;
+    background-image: linear-gradient(
+      180deg,
+      #fff 0%,
+      color-mix(in srgb, var(--color-brand) 4%, #fff) 55%,
+      #fff 100%
+    );
+  }
+
+  /* The sun underline that marks the one word a headline turns on. A
+     background stripe rather than a border, so it sits on the glyphs' own
+     baseline and scales with the type. */
+  .sun-underline {
+    background-image: linear-gradient(var(--color-sun), var(--color-sun));
+    background-repeat: no-repeat;
+    background-size: 100% 0.12em;
+    background-position: 0 92%;
+    padding-bottom: 0.04em;
   }
 
   .legal-prose {
@@ -1117,7 +1157,7 @@
     @apply mt-5;
   }
   .legal-prose h2 {
-    @apply font-display mt-14 mb-0 scroll-mt-28 text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink;
+    @apply font-display mt-14 mb-0 scroll-mt-28 text-[26px] leading-[1.15] font-bold tracking-[-0.02em] text-ink;
   }
   .legal-prose h3 {
     @apply mt-9 mb-0 text-[17px] leading-6 font-semibold text-ink;
@@ -1133,7 +1173,7 @@
     @apply relative pl-6;
   }
   .legal-prose ul > li::before {
-    @apply absolute top-[11px] left-1 size-1.5 rounded-full bg-purple/40 content-[''];
+    @apply absolute top-[11px] left-1 size-1.5 rounded-full bg-brand/40 content-[''];
   }
   .legal-prose ol {
     @apply list-decimal pl-6;
@@ -1142,7 +1182,7 @@
     @apply pl-1;
   }
   .legal-prose a {
-    @apply text-purple underline underline-offset-2 hover:text-purple-deep;
+    @apply text-brand underline underline-offset-2 hover:text-brand-deep;
   }
   .legal-prose strong {
     @apply font-semibold text-ink;
@@ -1152,7 +1192,7 @@
     @apply max-w-[70ch] space-y-4 rounded-[16px] border border-line bg-white p-6;
   }
   .legal-prose dt {
-    @apply font-mono text-[14px] font-semibold text-purple-deep;
+    @apply font-mono text-[14px] font-semibold text-brand-deep;
   }
   .legal-prose dd {
     @apply mt-1 ml-0;
@@ -1164,7 +1204,7 @@
    three fan dots leave the centre asset for the output crops (60-85%) — the
    pause between is the beat where the canvas "has" the context. Trails use
    pathLength="100" normalisation, same device as section 01's old cards.
-   The thread is purple (context is the LEARN side of the system); the fans
+   The thread is brand blue (context is the LEARN side of the system); the fans
    are amber (assets are the CREATE side). */
 @keyframes coswebDot {
   0% { stroke-dashoffset: 0; opacity: 1; }
@@ -1236,9 +1276,9 @@
 /* Chip ring pulse; a short event, so per-chip `animation-delay` places it on
    that chip's arrival without needing a keyframe per chip. */
 @keyframes coswebChip {
-  0% { box-shadow: 0 0 0 0 rgba(150, 136, 192, 0.55); }
-  7% { box-shadow: 0 0 0 14px rgba(150, 136, 192, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(150, 136, 192, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(0, 87, 255, 0.4); }
+  7% { box-shadow: 0 0 0 14px rgba(0, 87, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 87, 255, 0); }
 }
 
 /* --- dark hero scatter (Flora-pattern hero) --------------------------------
@@ -1275,13 +1315,17 @@
    its card stuck up after the pointer leaves. `:has()` cannot nest, so the
    "nothing focused" test sits on the grid, not on a card.
    The raised selector list is repeated for the button, which follows it.
+
+   The raise is the sun's job: a sun edge and a sun halo, as the board marks
+   its popular plan. The 0.5px sun ring on top of the 1px border makes the
+   edge the board's 1.5px without changing the card's box.
    --------------------------------------------------------------------------- */
 @layer components {
   .plan-card {
     @apply flex h-full flex-col rounded-[12px] border border-line bg-white p-6;
     box-shadow:
-      0 1px 2px rgba(11, 15, 25, 0.08),
-      0 6px 14px rgba(11, 15, 25, 0.1);
+      0 1px 2px rgba(12, 18, 48, 0.06),
+      0 10px 30px rgba(12, 18, 48, 0.06);
     transition:
       transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -1293,28 +1337,28 @@
   .plan-grid .plan-card:hover,
   .plan-grid:not(:has(.plan-card:hover)) .plan-card:has(:focus-visible) {
     transform: translateY(-12px);
-    border-color: color-mix(in oklab, var(--color-purple) 35%, transparent);
-    box-shadow: 0 22px 48px
-      color-mix(in oklab, var(--color-purple) 18%, transparent);
+    border-color: var(--color-sun);
+    box-shadow:
+      0 0 0 0.5px var(--color-sun),
+      0 24px 60px color-mix(in srgb, var(--color-sun) 18%, transparent);
   }
 
   /* Resting button: outlined. */
   .plan-cta {
-    @apply mt-6 inline-flex w-full items-center justify-center rounded-lg border px-[26px] py-[15px] text-[15px] leading-none font-medium whitespace-nowrap;
-    border-color: color-mix(in oklab, var(--color-purple) 30%, transparent);
-    background-color: transparent;
-    color: var(--color-purple);
+    @apply mt-6 inline-flex w-full items-center justify-center rounded-[10px] border bg-white px-[26px] py-[15px] text-[15px] leading-none font-semibold whitespace-nowrap;
+    border-color: var(--color-brand);
+    color: var(--color-brand);
     transition:
       background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
       color 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .plan-cta:hover {
-    background-color: color-mix(in oklab, var(--color-purple) 5%, transparent);
+    background-color: color-mix(in srgb, var(--color-brand) 5%, #fff);
   }
   /* Focus is always shown by the ring, never by the lift alone. */
   .plan-cta:focus-visible {
-    outline: 2px solid var(--color-purple);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 
@@ -1326,8 +1370,8 @@
   .plan-grid:not(:has(.plan-card:hover))
     .plan-card:has(:focus-visible)
     .plan-cta {
-    border-color: var(--color-purple);
-    background-color: var(--color-purple);
+    border-color: var(--color-brand);
+    background-color: var(--color-brand);
     color: white;
   }
   .plan-grid:not(:has(.plan-card:hover)):not(:has(:focus-visible))
@@ -1337,8 +1381,8 @@
   .plan-grid:not(:has(.plan-card:hover))
     .plan-card:has(:focus-visible)
     .plan-cta:hover {
-    border-color: var(--color-purple-deep);
-    background-color: var(--color-purple-deep);
+    border-color: var(--color-brand-deep);
+    background-color: var(--color-brand-deep);
   }
 }
 

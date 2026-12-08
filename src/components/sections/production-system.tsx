@@ -33,7 +33,7 @@ export function ProductionSystem() {
     <Section id="system" index="02" eyebrow="Not another AI generator">
       <div>
         <Reveal>
-          <SectionHeading className="max-w-[22ch]">
+          <SectionHeading>
             A production system that remembers how your agency works.
           </SectionHeading>
           <SectionLede>

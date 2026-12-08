@@ -103,10 +103,10 @@ export function ContextRepeatSnake() {
     <svg viewBox="91 0 600 342" className="block h-auto w-full" aria-hidden="true">
       <g fill="none" strokeWidth="3" strokeDasharray="2 14" strokeLinecap="round">
         {CONNECTOR_LEGS.map((d) => (
-          <path key={d} d={d} stroke="#e5e7eb" />
+          <path key={d} d={d} stroke="#e1e4ef" />
         ))}
         {WORK_LEGS.map((d) => (
-          <path key={d} d={d} stroke="#c3c9d4" />
+          <path key={d} d={d} stroke="#c5cbdc" />
         ))}
       </g>
       <defs>
@@ -138,7 +138,7 @@ export function ContextRepeatSnake() {
           d={legTrail.d}
           pathLength="100"
           fill="none"
-          stroke={legTrail.work ? "url(#cosCtxRow)" : "#9ca3af"}
+          stroke={legTrail.work ? "url(#cosCtxRow)" : "#9ca1b8"}
           strokeWidth={legTrail.work ? 3.5 : 2.5}
           strokeLinecap="round"
           strokeDasharray="100 100"
@@ -149,7 +149,7 @@ export function ContextRepeatSnake() {
       <path
         d={SNAKE}
         fill="none"
-        stroke="#6b7280"
+        stroke="#5b6282"
         strokeWidth="4.5"
         strokeLinecap="round"
         strokeDasharray="14 2940"
@@ -209,12 +209,12 @@ export function ContextRepeatSnake() {
             width="118"
             height="48"
             rx="10"
-            fill="#fcfcfd"
-            stroke="#c3c9d4"
+            fill="#ffffff"
+            stroke="#c5cbdc"
             strokeWidth="2"
             style={{ animation: `cosflashG ${CYCLE} linear infinite`, animationDelay: reel.flashDelay }}
           />
-          <text x="557" y={reel.y + 30} textAnchor="middle" style={{ fontWeight: "500", fontSize: "18px" }} fill="#6b7280">
+          <text x="557" y={reel.y + 30} textAnchor="middle" style={{ fontWeight: "500", fontSize: "18px" }} fill="#5b6282">
             {reel.label}
           </text>
           {/* Tick sits on the box's top-right corner, as in the other card. */}
@@ -236,9 +236,9 @@ export function ContextRepeatSnake() {
           colours stacked beside them. Reading down they are the argument: set
           once, then again, then again — where the card opposite stops after
           the first. */}
-      <RowCaption x={290} y={92} text="Context set once" color="#9ca3af" />
-      <RowCaption x={290} y={212} text="Context set again" color="#9ca3af" />
-      <RowCaption x={290} y={332} text="Context set again" color="#9ca3af" />
+      <RowCaption x={290} y={92} text="Context set once" color="#9ca1b8" />
+      <RowCaption x={290} y={212} text="Context set again" color="#9ca1b8" />
+      <RowCaption x={290} y={332} text="Context set again" color="#9ca1b8" />
     </svg>
   );
 }

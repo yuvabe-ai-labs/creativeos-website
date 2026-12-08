@@ -13,10 +13,10 @@ const STEPS = [
 
 export function Pilot() {
   return (
-    <Section index="05" eyebrow="Pilot Plenty with one D2C brand" className="bg-white">
+    <Section index="05" eyebrow="Pilot Plenty with one D2C brand" shapes="pilot">
       <div>
         <Reveal>
-          <SectionHeading className="max-w-[22ch]">
+          <SectionHeading>
             Measure the production difference on your own workflow.
           </SectionHeading>
         </Reveal>
@@ -32,10 +32,10 @@ export function Pilot() {
         >
           {STEPS.map((step, i) => (
             <RevealItem key={step} as="li" className="flex items-start gap-4">
-              <span className="flex size-[30px] flex-none items-center justify-center rounded-full border border-line-strong bg-white text-[12px] leading-none font-semibold text-ink-muted">
+              <span className="flex size-[30px] flex-none items-center justify-center rounded-full border border-brand/30 bg-white text-[13px] leading-none font-semibold text-brand">
                 {i + 1}
               </span>
-              <p className="mt-1 mb-0 text-[15px] leading-[23px] text-ink-muted">
+              <p className="mt-1 mb-0 text-[16px] leading-[23px] text-ink">
                 {step}
               </p>
             </RevealItem>

@@ -5,6 +5,7 @@ import {
   Section,
   SectionHeading,
   SectionLede,
+  SunUnderline,
 } from "@/components/site/section";
 
 export function MarketSignals() {
@@ -13,12 +14,16 @@ export function MarketSignals() {
       id="market"
       index="02"
       eyebrow="Connected to what is changing"
-      className="bg-white [background-image:radial-gradient(60%_52%_at_86%_16%,rgba(150,136,192,.24),transparent),radial-gradient(48%_42%_at_8%_88%,rgba(255,202,45,.16),transparent),radial-gradient(rgba(148,163,184,.2)_1px,transparent_1px)] [background-size:auto,auto,26px_26px]"
+      shapes="market"
     >
       <div>
         <Reveal>
-          <SectionHeading className="max-w-[22ch]">
-            Turn market signals into brand-relevant creative directions.
+          <SectionHeading>
+            Turn market signals into{" "}
+            <span className="whitespace-nowrap">
+              <SunUnderline>brand-relevant</SunUnderline>
+            </span>{" "}
+            creative directions.
           </SectionHeading>
           <SectionLede>
             From &ldquo;this format is trending&rdquo; to &ldquo;here is how it

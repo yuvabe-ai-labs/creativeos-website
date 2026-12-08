@@ -19,7 +19,7 @@ import { SiteHeader } from "@/components/site/site-header";
 export default function HomePage() {
   return (
     <>
-      <SiteHeader tone="dark" />
+      <SiteHeader />
       <main className="w-full">
         <HeroFlora />
         <ContextWeb />

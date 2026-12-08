@@ -7,10 +7,9 @@ import { cn } from "@/lib/utils";
 
 /*
   The Plan / Create / Compound expanding panels, ported from the Design Canvas
-  draft (design-reference/.../CreativeOS Pipeline.dc.html), running dark in
-  the site's own night dress: the workflow band's night-glass cards
-  (#1a1237 on bg-night) with the v4 three-beats type treatment — black scrim,
-  white verbs, yellow stats.
+  draft (design-reference/.../CreativeOS Pipeline.dc.html), in the v1 board's
+  card dress: white cards edged in brand, brand numbers, ink verbs, brand
+  stats.
 
   Hovering a panel grows it to 2.1x the width of its neighbours. Every panel
   keeps `flex-basis: 0%`, so width is distributed purely by grow ratio and the
@@ -23,12 +22,10 @@ import { cn } from "@/lib/utils";
   grows is the one that moves. Every hover restarts the take from the
   beginning; skipped entirely under reduced motion.
 
-  The captures are light product UI on a dark page, so the panels run a
-  tone flip: idle, the video is ghosted to 22% into the night card and the
-  type is white; the hovered panel brings its video up to full brightness
-  and inverts to ink-on-light (the light Pipeline draft's palette). The
-  bottom text block swaps colour instantly — the `textShown` fade has it
-  hidden while the flip happens.
+  Idle, the video is ghosted to 22% into the white card under the canvas dot
+  grid; the hovered panel brings its video up to full brightness and the
+  grid lifts away. A white scrim at the top and bottom edges keeps the ink
+  type legible over either state.
 
   NONE OF THE HOVER CHOREOGRAPHY EXISTS ON A PHONE. Below `lg` the panels
   stack, there is no pointer to hover with, and no panel is ever `active` — so
@@ -141,7 +138,7 @@ export function CanvasPipelinePanels() {
             onFocus={() => setHov(i)}
             onBlur={() => setHov(0)}
             className={cn(
-              "relative flex min-h-[300px] min-w-0 flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#1a1237] shadow-[0_24px_70px_rgba(0,0,0,.35)] outline-none focus-visible:ring-2 focus-visible:ring-lavender lg:block lg:min-h-[660px]",
+              "relative flex min-h-[300px] min-w-0 flex-col overflow-hidden rounded-[22px] border-[1.5px] border-brand/30 bg-white shadow-[0_18px_44px_rgba(12,18,48,.10)] outline-none focus-visible:ring-2 focus-visible:ring-brand lg:block lg:min-h-[660px]",
               // The grow ratio is the whole expansion mechanism, and it only
               // means anything in the `lg` row. Left unscoped it still applies
               // in the stacked column below `lg`, where flex runs vertically —
@@ -178,39 +175,26 @@ export function CanvasPipelinePanels() {
               }}
             />
             {/* The canvas surface: the site's dot grid over the ghosted
-                video while the panel is dark, gone when the real canvas
+                video while the panel rests, gone when the real canvas
                 comes up bright. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,.07)_1px,transparent_1px)] bg-[size:26px_26px]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(0,87,255,.09)_1px,transparent_1px)] bg-[size:26px_26px]"
               style={{
                 opacity: active ? 0 : 1,
                 transition: reduced ? undefined : `opacity ${GROW_MS}ms ${EASE}`,
               }}
             />
-            {/* Cross-fading scrims: night while idle, the light draft's
-                canvas wash when the video is up — each keeps its half of the
-                tone flip legible. */}
+            {/* The scrim: white at the top and bottom edges, where the type
+                sits, clear through the middle where the canvas shows. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.55)_0%,rgba(0,0,0,0)_30%,rgba(0,0,0,0)_56%,rgba(0,0,0,.74)_100%)]"
-              style={{
-                opacity: active ? 0 : 1,
-                transition: reduced ? undefined : `opacity ${GROW_MS}ms ${EASE}`,
-              }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(252,252,253,.92)_0%,rgba(252,252,253,0)_30%,rgba(252,252,253,0)_58%,rgba(252,252,253,.94)_100%)]"
-              style={{
-                opacity: active ? 1 : 0,
-                transition: reduced ? undefined : `opacity ${GROW_MS}ms ${EASE}`,
-              }}
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.94)_0%,rgba(255,255,255,0)_30%,rgba(255,255,255,0)_56%,rgba(255,255,255,.95)_100%)]"
             />
 
             <div className="pointer-events-none relative flex items-baseline gap-3.5 px-6 pt-6 whitespace-nowrap sm:px-9 sm:pt-8 lg:absolute lg:top-8 lg:right-9 lg:left-9 lg:p-0">
               <span
-                className={`font-display font-medium tracking-[-0.02em] ${active ? "text-purple/[.28]" : "text-white/[.32]"}`}
+                className={`font-display font-bold tracking-[-0.02em] ${active ? "text-brand/[.28]" : "text-brand"}`}
                 style={{
                   fontSize: verbSize,
                   transition: reduced
@@ -221,7 +205,7 @@ export function CanvasPipelinePanels() {
                 {panel.number}
               </span>
               <span
-                className={`font-display font-medium tracking-[-0.02em] ${active ? "text-ink" : "text-white"}`}
+                className="font-display font-bold tracking-[-0.02em] text-ink"
                 style={{
                   fontSize: verbSize,
                   transition: reduced
@@ -241,13 +225,11 @@ export function CanvasPipelinePanels() {
               className={`pointer-events-none relative mt-auto flex flex-col px-6 pt-10 pb-6 transition-opacity duration-[220ms] ease-out sm:px-9 sm:pb-8 lg:absolute lg:right-9 lg:bottom-[30px] lg:left-9 lg:mt-0 lg:h-[170px] lg:p-0 ${active ? "justify-end" : "justify-start"}`}
               style={{ opacity: textShown ? 1 : 0 }}
             >
-              <div
-                className={`text-[20px] leading-[1.3] font-semibold sm:text-[22px] ${active ? "text-ink" : "text-white"}`}
-              >
+              <div className="text-[20px] leading-[1.3] font-semibold text-ink sm:text-[22px]">
                 {panel.title}
               </div>
               <p
-                className={`m-0 mt-2 text-[15px] leading-[1.55] text-pretty sm:text-[16px] ${active ? "hidden" : "text-white/75"}`}
+                className={`m-0 mt-2 text-[15px] leading-[1.55] text-pretty sm:text-[16px] ${active ? "hidden" : "text-ink-soft"}`}
               >
                 {panel.copy}
               </p>
@@ -257,14 +239,10 @@ export function CanvasPipelinePanels() {
                 >
                   {panel.stats.map((stat) => (
                     <div key={stat.value} className="whitespace-nowrap">
-                      <span
-                        className={`font-display text-[24px] font-semibold ${active ? "text-purple" : "text-yellow"}`}
-                      >
+                      <span className="font-display text-[24px] font-bold text-brand">
                         {stat.value}
                       </span>
-                      <span
-                        className={`text-[14px] leading-[1.3] ${active ? "text-ink-soft" : "text-white/65"}`}
-                      >
+                      <span className="text-[14px] leading-[1.3] text-ink-soft">
                         {stat.label}
                       </span>
                     </div>

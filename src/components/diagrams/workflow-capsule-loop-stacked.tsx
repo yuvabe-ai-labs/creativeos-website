@@ -1,5 +1,3 @@
-import { DEFAULT_GLOW_LAYERS } from "@/components/diagrams/workflow-capsule-loop";
-
 /**
  * The create/learn capsule loop, stood on its end for phones.
  *
@@ -9,9 +7,10 @@ import { DEFAULT_GLOW_LAYERS } from "@/components/diagrams/workflow-capsule-loop
  * cutting a loop in half loses the only thing it is drawing.
  *
  * This is the same capsule turned upright, running the same devices: the
- * dashed guide track, the trail drawing in behind the dot, the three-layer
- * comet glow, the amber and purple clouds, and markers that latch as the dot
- * reaches them and hold until the loop restarts.
+ * dashed guide track, the trail drawing in behind the dot, the sky-to-brand
+ * body, and markers that latch as the dot reaches them and hold until the
+ * loop restarts. Like the wide version, the dot runs crisp, with no blurred
+ * glow trailing it.
  *
  * WHAT CHANGES, AND WHY. On the wide version the stages straddle the capsule:
  * 01-04 along the top run, 05-06 along the bottom. Upright, that would put
@@ -30,34 +29,33 @@ import { DEFAULT_GLOW_LAYERS } from "@/components/diagrams/workflow-capsule-loop
  * `pathLength` IS WHAT MAKES THE EFFECTS PORTABLE. The wide version sums every
  * dash pattern to the capsule's literal 2488 units and warns that nothing may
  * drift. Declaring `pathLength={2488}` here re-bases this path to those same
- * units whatever its real length (996.5), so the dot's `18 2470` and all three
- * `DEFAULT_GLOW_LAYERS` patterns are reused verbatim rather than recomputed.
- * Only stroke widths and the blur are converted, because those are absolute.
+ * units whatever its real length (996.5), so the dot's `18 2470` is reused
+ * verbatim rather than recomputed. Only stroke widths are converted, because
+ * those are absolute.
  *
  * WHAT COULD NOT BE SHARED is anything keyed to where the stages sit: the
  * travel keyframe (paced — see globals.css) and the six latches. Their
  * percentages belong to the wide geometry, so this has its own `cosstageV1`-`V6`.
  */
 
-/* Dark tone only: this diagram is used in one place, the night workflow band.
-   Values lifted from `TONES.dark` in the wide version so the two match. */
+/* Light tone only: this diagram is used in one place, the workflow band.
+   Values lifted from `TONES.light` in the wide version so the two match. */
 const IN = {
-  gradTop: "#ffca2d",
-  gradMid: "#9688c0",
-  gradBot: "#7343e3",
-  guide: "rgba(255,255,255,.16)",
-  divider: "rgba(255,255,255,.25)",
-  create: "#ffca2d",
-  learn: "#9688c0",
-  marker: "#1a1237",
-  markerEdge: "rgba(255,255,255,.35)",
-  ringY: "rgba(255,202,45,.55)",
-  ringP: "rgba(150,136,192,.6)",
-  num: "#9688c0",
-  label: "rgba(255,255,255,.6)",
-  cloudY: ["rgba(255,202,45,.20)", "rgba(255,202,45,.06)", "rgba(255,202,45,0)"],
-  cloudP: ["rgba(115,67,227,.30)", "rgba(115,67,227,.10)", "rgba(115,67,227,0)"],
-  glowTravel: 0.95,
+  gradTop: "#0ea5e9",
+  gradMid: "#4d89ff",
+  gradBot: "#0057ff",
+  guide: "#c5cbdc",
+  divider: "rgba(0,87,255,.16)",
+  create: "var(--color-sky-deep)",
+  learn: "var(--color-brand)",
+  marker: "#fff",
+  markerEdge: "#aeb4c8",
+  ringY: "rgba(2,132,199,.5)",
+  ringP: "rgba(0,87,255,.5)",
+  num: "#0057ff",
+  label: "#5b6282",
+  body: ["#e2f4fc", "#f8fbff", "#e3ecff"],
+  bodyEdge: "rgba(0,87,255,.14)",
 } as const;
 
 /* The capsule: a stadium 88 wide, its straight edges running y=84 to y=444,
@@ -69,8 +67,8 @@ const BOTTOM = 444;
 const CAP = 44;
 
 const LOOP = `M${RIGHT},${TOP} L${RIGHT},${BOTTOM} A${CAP},${CAP} 0 0 1 ${LEFT},${BOTTOM} L${LEFT},${TOP} A${CAP},${CAP} 0 0 1 ${RIGHT},${TOP} Z`;
-/* The clouds sit inside the stroke, as they do on the wide capsule. */
-const CLOUD = "M106,78 L106,450 A38,38 0 0 1 30,450 L30,78 A38,38 0 0 1 106,78 Z";
+/* The body sits inside the stroke, as it does on the wide capsule. */
+const BODY = "M106,78 L106,450 A38,38 0 0 1 30,450 L30,78 A38,38 0 0 1 106,78 Z";
 
 /* Where CREATE hands over to LEARN — between stages 04 and 05, matching the
    wide version's divider. */
@@ -81,7 +79,8 @@ const CYCLE = 12;
  * Absolute lengths convert by RENDERED size, not by viewBox ratio. The wide
  * capsule shows 1560 units in ~1144px (x0.733); this shows 320 in ~350px
  * (x1.094). So a width there is worth 0.733/1.094 of itself here — without
- * this the comet would come out roughly half as heavy as the one it copies.
+ * this the dot and trail would come out roughly half as heavy as the ones
+ * they copy.
  */
 const K = 0.733 / 1.094;
 
@@ -102,12 +101,14 @@ const STEPS = [
 export function WorkflowCapsuleLoopStacked() {
   return (
     <svg
-      viewBox="0 0 320 512"
+      // Starts at y=32, not 0: the capsule's top cap is at y=40, so the
+      // space above it only pushed the loop off its heading.
+      viewBox="0 32 320 480"
       className="mx-auto block h-auto w-full max-w-[380px]"
       aria-hidden="true"
     >
       <defs>
-        {/* Amber at the top run, purple at the foot, lavender where they meet,
+        {/* Sky at the top run, brand at the foot, brand-soft where they meet,
             so the dot changes colour as it rounds the caps rather than
             switching at a seam. Suffixed `-v`: SVG paint-server ids resolve
             document-wide and the wide version is in the DOM at the same time,
@@ -124,23 +125,20 @@ export function WorkflowCapsuleLoopStacked() {
           <stop offset="50%" stopColor={IN.gradMid} />
           <stop offset="100%" stopColor={IN.gradBot} />
         </linearGradient>
-        <radialGradient id="cosCloudY-v" cx="50%" cy="16%" r="72%">
-          <stop offset="0%" stopColor={IN.cloudY[0]} />
-          <stop offset="55%" stopColor={IN.cloudY[1]} />
-          <stop offset="100%" stopColor={IN.cloudY[2]} />
-        </radialGradient>
-        <radialGradient id="cosCloudP-v" cx="50%" cy="86%" r="72%">
-          <stop offset="0%" stopColor={IN.cloudP[0]} />
-          <stop offset="55%" stopColor={IN.cloudP[1]} />
-          <stop offset="100%" stopColor={IN.cloudP[2]} />
-        </radialGradient>
-        {/* The region has to outgrow the default -10%: this bbox is narrow, so
-            a percentage of its width walls the haze in and slices it off at
-            the capsule's edge. Wide on x, modest on y — the opposite of the
-            wide version, whose bbox is short and long. */}
-        <filter id="cosGlowBlur-v" x="-70%" y="-20%" width="240%" height="140%">
-          <feGaussianBlur stdDeviation={20 * K} />
-        </filter>
+        {/* Sky tint over the CREATE run, brand tint over LEARN, white at
+            the divider — a vertical ramp because this capsule stands up. */}
+        <linearGradient
+          id="cosBody-v"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="40"
+          x2="0"
+          y2="488"
+        >
+          <stop offset="0%" stopColor={IN.body[0]} />
+          <stop offset={`${((DIVIDE - 40) / 448) * 100}%`} stopColor={IN.body[1]} />
+          <stop offset="100%" stopColor={IN.body[2]} />
+        </linearGradient>
       </defs>
 
       {/* The track. */}
@@ -164,38 +162,14 @@ export function WorkflowCapsuleLoopStacked() {
         strokeWidth={2.6 * K}
         strokeLinecap="round"
         strokeDasharray="2483 2483"
-        opacity="0.85"
         style={{
           animation: `cosloopVDraw ${CYCLE}s linear infinite, cosloopTrail ${CYCLE}s linear infinite`,
         }}
       />
 
-      <path d={CLOUD} fill="url(#cosCloudY-v)" />
-      <path d={CLOUD} fill="url(#cosCloudP-v)" />
+      <path d={BODY} fill="url(#cosBody-v)" stroke={IN.bodyEdge} strokeWidth="1" />
 
-      {/* The comet's taper, stacked: a short wide core under the dot, a mid
-          layer trailing further, a long thin tail — the blur melts the steps
-          together. Patterns are the wide version's, valid here because of
-          `pathLength`; only the widths convert. Every one sums to 2488, and
-          the closing gap is 0.01 rather than 0 because browsers drop
-          zero-length segments and then double the period. */}
-      {DEFAULT_GLOW_LAYERS.map((l) => (
-        <path
-          key={l.w}
-          d={LOOP}
-          pathLength={2488}
-          fill="none"
-          stroke="url(#cosLoopInk-v)"
-          strokeWidth={l.w * K}
-          strokeLinecap="butt"
-          strokeDasharray={`${l.ahead} ${2487.99 - l.ahead - l.behind} ${l.behind} 0.01`}
-          opacity={IN.glowTravel * l.o}
-          filter="url(#cosGlowBlur-v)"
-          style={{ animation: `cosloopV ${CYCLE}s linear infinite` }}
-        />
-      ))}
-      {/* The dot itself, on the same clock as its glow — same animation means
-          same phase, always. */}
+      {/* The dot itself, on the same `cosloopV` clock as the travel. */}
       <path
         d={LOOP}
         pathLength={2488}
@@ -213,7 +187,7 @@ export function WorkflowCapsuleLoopStacked() {
         x2={RIGHT - 12}
         y2={DIVIDE}
         stroke={IN.divider}
-        strokeWidth="1.6"
+        strokeWidth="1"
         strokeLinecap="round"
       />
       <text
@@ -221,13 +195,13 @@ export function WorkflowCapsuleLoopStacked() {
         y="196"
         textAnchor="middle"
         style={{
-          fontWeight: "600",
+          fontWeight: "700",
           fontSize: "12px",
-          fontFamily: "var(--font-clash-display), sans-serif",
+          fontFamily: "var(--font-bricolage), sans-serif",
           letterSpacing: ".18em",
         }}
         fill={IN.create}
-        opacity=".85"
+        opacity="1"
       >
         CREATE
       </text>
@@ -236,13 +210,13 @@ export function WorkflowCapsuleLoopStacked() {
         y="408"
         textAnchor="middle"
         style={{
-          fontWeight: "600",
+          fontWeight: "700",
           fontSize: "12px",
-          fontFamily: "var(--font-clash-display), sans-serif",
+          fontFamily: "var(--font-bricolage), sans-serif",
           letterSpacing: ".18em",
         }}
         fill={IN.learn}
-        opacity=".75"
+        opacity="1"
       >
         LEARN
       </text>

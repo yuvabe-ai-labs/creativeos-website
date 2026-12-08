@@ -94,7 +94,7 @@ export function HeroSignalFlowPortrait() {
               <path
                 d={d}
                 fill="none"
-                stroke="rgba(88,41,199,.8)"
+                stroke="rgba(0,87,255,.8)"
                 strokeWidth="1.6"
                 strokeDasharray="6 300"
                 style={{
@@ -115,11 +115,11 @@ export function HeroSignalFlowPortrait() {
             y={input.y + 4}
             textAnchor="end"
             style={{ fontWeight: "500", fontSize: "16px" }}
-            fill="#6b7280"
+            fill="#5b6282"
           >
             {input.label}
           </text>
-          <circle cx={LEFT_DOT} cy={input.y} r="3" fill="#9ca3af" />
+          <circle cx={LEFT_DOT} cy={input.y} r="3" fill="#9ca1b8" />
         </g>
       ))}
       {RIGHT_INPUTS.map((input) => (
@@ -128,11 +128,11 @@ export function HeroSignalFlowPortrait() {
             x={RIGHT_DOT + 12}
             y={input.y + 4}
             style={{ fontWeight: "500", fontSize: "16px" }}
-            fill="#6b7280"
+            fill="#5b6282"
           >
             {input.label}
           </text>
-          <circle cx={RIGHT_DOT} cy={input.y} r="3" fill="#9ca3af" />
+          <circle cx={RIGHT_DOT} cy={input.y} r="3" fill="#9ca1b8" />
         </g>
       ))}
 
@@ -143,7 +143,7 @@ export function HeroSignalFlowPortrait() {
         cy={NODE.y}
         r="25"
         fill="none"
-        stroke="rgba(88,41,199,.3)"
+        stroke="rgba(0,87,255,.3)"
         strokeWidth="1.5"
         style={{
           animation: "cosglow 3s ease-in-out infinite",
@@ -165,7 +165,7 @@ export function HeroSignalFlowPortrait() {
         y1="362"
         x2={NODE.x}
         y2="414"
-        stroke="#c3c9d4"
+        stroke="#c5cbdc"
         strokeWidth="1.6"
       />
       <line
@@ -183,7 +183,7 @@ export function HeroSignalFlowPortrait() {
         cy="430"
         r="13"
         fill="none"
-        stroke="rgba(88,41,199,.45)"
+        stroke="rgba(0,87,255,.45)"
         strokeWidth="0.5"
         style={{
           animation: "cosripplesm 3.2s ease-out infinite",
@@ -225,140 +225,140 @@ export function HeroSignalFlow() {
           runs left to right, so the ramp does too. */}
       <linearGradient id="cosHeroRay" gradientUnits="userSpaceOnUse" x1="83" y1="0" x2="332" y2="0">
         <stop offset="0%" stopColor="#a99cd0" />
-        <stop offset="100%" stopColor="#5829c7" />
+        <stop offset="100%" stopColor="#0057ff" />
       </linearGradient>
       <linearGradient id="cosHeroNode" gradientUnits="userSpaceOnUse" x1="310" y1="258" x2="354" y2="302">
-        <stop offset="0%" stopColor="#7343e3" />
-        <stop offset="100%" stopColor="#4c24ab" />
+        <stop offset="0%" stopColor="#4d89ff" />
+        <stop offset="100%" stopColor="#0046cc" />
       </linearGradient>
       <linearGradient id="cosHeroBeam" gradientUnits="userSpaceOnUse" x1="362" y1="0" x2="504" y2="0">
-        <stop offset="0%" stopColor="#9688c0" />
-        <stop offset="100%" stopColor="#5829c7" />
+        <stop offset="0%" stopColor="#4d89ff" />
+        <stop offset="100%" stopColor="#0057ff" />
       </linearGradient>
     </defs>
-    <text x="55" y="68" textAnchor="end" style={{ fontWeight: "500", fontSize: "20px" }} fill="#6b7280">Brand context</text>
-    <circle cx="73" cy="64" r="3.5" fill="#9ca3af" />
-    <text x="55" y="176" textAnchor="end" style={{ fontWeight: "500", fontSize: "20px" }} fill="#6b7280">Tone + claims</text>
-    <circle cx="73" cy="172" r="3.5" fill="#9ca3af" />
-    <text x="55" y="284" textAnchor="end" style={{ fontWeight: "500", fontSize: "20px" }} fill="#6b7280">Market trend</text>
-    <circle cx="73" cy="280" r="3.5" fill="#9ca3af" />
-    <text x="55" y="392" textAnchor="end" style={{ fontWeight: "500", fontSize: "20px" }} fill="#6b7280">Past generations</text>
-    <circle cx="73" cy="388" r="3.5" fill="#9ca3af" />
-    <text x="55" y="500" textAnchor="end" style={{ fontWeight: "500", fontSize: "20px" }} fill="#6b7280">Review decisions</text>
-    <circle cx="73" cy="496" r="3.5" fill="#9ca3af" />
+    <text x="55" y="68" textAnchor="end" style={{ fontWeight: "500", fontSize: "20px" }} fill="#5b6282">Brand context</text>
+    <circle cx="73" cy="64" r="3.5" fill="#9ca1b8" />
+    <text x="55" y="176" textAnchor="end" style={{ fontWeight: "500", fontSize: "20px" }} fill="#5b6282">Tone + claims</text>
+    <circle cx="73" cy="172" r="3.5" fill="#9ca1b8" />
+    <text x="55" y="284" textAnchor="end" style={{ fontWeight: "500", fontSize: "20px" }} fill="#5b6282">Market trend</text>
+    <circle cx="73" cy="280" r="3.5" fill="#9ca1b8" />
+    <text x="55" y="392" textAnchor="end" style={{ fontWeight: "500", fontSize: "20px" }} fill="#5b6282">Past generations</text>
+    <circle cx="73" cy="388" r="3.5" fill="#9ca1b8" />
+    <text x="55" y="500" textAnchor="end" style={{ fontWeight: "500", fontSize: "20px" }} fill="#5b6282">Review decisions</text>
+    <circle cx="73" cy="496" r="3.5" fill="#9ca1b8" />
     
     <circle cx="300" cy="255" r="1.6" fill="rgba(75,85,99,.14)" />
     <path d="M101,38 C196,38 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
-    <path d="M101,38 C196,38 262,280 320,280" fill="none" stroke="rgba(88,41,199,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "3.17s" }} />
+    <path d="M101,38 C196,38 262,280 320,280" fill="none" stroke="rgba(0,87,255,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "3.17s" }} />
     <path d="M101,50 C196,50 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,68 C196,68 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,90 C196,90 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,112 C196,112 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
-    <path d="M101,112 C196,112 262,280 320,280" fill="none" stroke="rgba(88,41,199,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "6.65s" }} />
+    <path d="M101,112 C196,112 262,280 320,280" fill="none" stroke="rgba(0,87,255,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "6.65s" }} />
     <path d="M101,134 C196,134 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,156 C196,156 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,178 C196,178 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,200 C196,200 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
-    <path d="M101,200 C196,200 262,280 320,280" fill="none" stroke="rgba(88,41,199,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "10.13s" }} />
+    <path d="M101,200 C196,200 262,280 320,280" fill="none" stroke="rgba(0,87,255,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "10.13s" }} />
     <path d="M101,222 C196,222 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,244 C196,244 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,266 C196,266 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,288 C196,288 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
-    <path d="M101,288 C196,288 262,280 320,280" fill="none" stroke="rgba(88,41,199,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "13.61s" }} />
+    <path d="M101,288 C196,288 262,280 320,280" fill="none" stroke="rgba(0,87,255,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "13.61s" }} />
     <path d="M101,310 C196,310 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,332 C196,332 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,354 C196,354 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,376 C196,376 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
-    <path d="M101,376 C196,376 262,280 320,280" fill="none" stroke="rgba(88,41,199,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "17.09s" }} />
+    <path d="M101,376 C196,376 262,280 320,280" fill="none" stroke="rgba(0,87,255,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "17.09s" }} />
     <path d="M101,398 C196,398 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,420 C196,420 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,442 C196,442 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,464 C196,464 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
-    <path d="M101,464 C196,464 262,280 320,280" fill="none" stroke="rgba(88,41,199,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "20.57s" }} />
+    <path d="M101,464 C196,464 262,280 320,280" fill="none" stroke="rgba(0,87,255,.18)" strokeWidth="1" strokeDasharray="4 220" style={{ animation: "cosray224 6.2s linear infinite", animationDelay: "20.57s" }} />
     <path d="M101,486 C196,486 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,508 C196,508 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M101,524 C196,524 262,280 320,280" fill="none" stroke="rgba(75,85,99,.05)" strokeWidth="1" />
     <path d="M95,44 C190,44 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
-    <path d="M95,44 C190,44 262,280 320,280" fill="none" stroke="rgba(88,41,199,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "1.72s" }} />
+    <path d="M95,44 C190,44 262,280 320,280" fill="none" stroke="rgba(0,87,255,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "1.72s" }} />
     <path d="M95,62 C190,62 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,84 C190,84 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,106 C190,106 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
-    <path d="M95,106 C190,106 262,280 320,280" fill="none" stroke="rgba(88,41,199,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "3.58s" }} />
+    <path d="M95,106 C190,106 262,280 320,280" fill="none" stroke="rgba(0,87,255,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "3.58s" }} />
     <path d="M95,128 C190,128 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,150 C190,150 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,172 C190,172 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
-    <path d="M95,172 C190,172 262,280 320,280" fill="none" stroke="rgba(88,41,199,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "5.44s" }} />
+    <path d="M95,172 C190,172 262,280 320,280" fill="none" stroke="rgba(0,87,255,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "5.44s" }} />
     <path d="M95,194 C190,194 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,216 C190,216 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,238 C190,238 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
-    <path d="M95,238 C190,238 262,280 320,280" fill="none" stroke="rgba(88,41,199,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "7.30s" }} />
+    <path d="M95,238 C190,238 262,280 320,280" fill="none" stroke="rgba(0,87,255,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "7.30s" }} />
     <path d="M95,260 C190,260 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,296 C190,296 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,318 C190,318 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
-    <path d="M95,318 C190,318 262,280 320,280" fill="none" stroke="rgba(88,41,199,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "9.16s" }} />
+    <path d="M95,318 C190,318 262,280 320,280" fill="none" stroke="rgba(0,87,255,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "9.16s" }} />
     <path d="M95,340 C190,340 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,362 C190,362 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,384 C190,384 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
-    <path d="M95,384 C190,384 262,280 320,280" fill="none" stroke="rgba(88,41,199,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "11.02s" }} />
+    <path d="M95,384 C190,384 262,280 320,280" fill="none" stroke="rgba(0,87,255,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "11.02s" }} />
     <path d="M95,406 C190,406 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,428 C190,428 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,450 C190,450 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
-    <path d="M95,450 C190,450 262,280 320,280" fill="none" stroke="rgba(88,41,199,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "12.88s" }} />
+    <path d="M95,450 C190,450 262,280 320,280" fill="none" stroke="rgba(0,87,255,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "12.88s" }} />
     <path d="M95,472 C190,472 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,496 C190,496 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
     <path d="M95,518 C190,518 262,280 320,280" fill="none" stroke="rgba(75,85,99,.08)" strokeWidth="1" />
-    <path d="M95,518 C190,518 262,280 320,280" fill="none" stroke="rgba(88,41,199,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "14.74s" }} />
+    <path d="M95,518 C190,518 262,280 320,280" fill="none" stroke="rgba(0,87,255,.30)" strokeWidth="1.1" strokeDasharray="5 200" style={{ animation: "cosray205 5.4s linear infinite", animationDelay: "14.74s" }} />
     <path d="M91,52 C186,52 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
-    <path d="M91,52 C186,52 262,280 320,280" fill="none" stroke="rgba(88,41,199,.4)" strokeWidth="1.2" strokeDasharray="5 200" style={{ animation: "cosray205 4.6s linear infinite", animationDelay: "0.00s" }} />
+    <path d="M91,52 C186,52 262,280 320,280" fill="none" stroke="rgba(0,87,255,.4)" strokeWidth="1.2" strokeDasharray="5 200" style={{ animation: "cosray205 4.6s linear infinite", animationDelay: "0.00s" }} />
     <path d="M91,74 C186,74 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
     <path d="M91,118 C186,118 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
     <path d="M91,140 C186,140 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
-    <path d="M91,140 C186,140 262,280 320,280" fill="none" stroke="rgba(88,41,199,.4)" strokeWidth="1.2" strokeDasharray="5 200" style={{ animation: "cosray205 4.6s linear infinite", animationDelay: "1.65s" }} />
+    <path d="M91,140 C186,140 262,280 320,280" fill="none" stroke="rgba(0,87,255,.4)" strokeWidth="1.2" strokeDasharray="5 200" style={{ animation: "cosray205 4.6s linear infinite", animationDelay: "1.65s" }} />
     <path d="M91,184 C186,184 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
     <path d="M91,206 C186,206 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
     <path d="M91,250 C186,250 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
-    <path d="M91,250 C186,250 262,280 320,280" fill="none" stroke="rgba(88,41,199,.4)" strokeWidth="1.2" strokeDasharray="5 200" style={{ animation: "cosray205 4.6s linear infinite", animationDelay: "3.30s" }} />
+    <path d="M91,250 C186,250 262,280 320,280" fill="none" stroke="rgba(0,87,255,.4)" strokeWidth="1.2" strokeDasharray="5 200" style={{ animation: "cosray205 4.6s linear infinite", animationDelay: "3.30s" }} />
     <path d="M91,272 C186,272 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
     <path d="M91,316 C186,316 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
     <path d="M91,338 C186,338 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
-    <path d="M91,338 C186,338 262,280 320,280" fill="none" stroke="rgba(88,41,199,.4)" strokeWidth="1.2" strokeDasharray="5 200" style={{ animation: "cosray205 4.6s linear infinite", animationDelay: "4.95s" }} />
+    <path d="M91,338 C186,338 262,280 320,280" fill="none" stroke="rgba(0,87,255,.4)" strokeWidth="1.2" strokeDasharray="5 200" style={{ animation: "cosray205 4.6s linear infinite", animationDelay: "4.95s" }} />
     <path d="M91,382 C186,382 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
     <path d="M91,404 C186,404 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
     <path d="M91,448 C186,448 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
-    <path d="M91,448 C186,448 262,280 320,280" fill="none" stroke="rgba(88,41,199,.4)" strokeWidth="1.2" strokeDasharray="5 200" style={{ animation: "cosray205 4.6s linear infinite", animationDelay: "6.60s" }} />
+    <path d="M91,448 C186,448 262,280 320,280" fill="none" stroke="rgba(0,87,255,.4)" strokeWidth="1.2" strokeDasharray="5 200" style={{ animation: "cosray205 4.6s linear infinite", animationDelay: "6.60s" }} />
     <path d="M91,490 C186,490 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
     <path d="M91,512 C186,512 262,280 320,280" fill="none" stroke="rgba(75,85,99,.12)" strokeWidth="1.1" />
-    <circle cx="87" cy="52" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="74" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="118" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="140" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="184" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="206" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="250" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="272" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="316" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="338" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="382" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="404" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="448" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="490" r="2" fill="#d1d5db" />
-    <circle cx="87" cy="512" r="2" fill="#d1d5db" />
+    <circle cx="87" cy="52" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="74" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="118" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="140" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="184" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="206" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="250" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="272" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="316" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="338" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="382" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="404" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="448" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="490" r="2" fill="#d5d9e3" />
+    <circle cx="87" cy="512" r="2" fill="#d5d9e3" />
     <path d="M83,64 C180,64 260,280 320,280" fill="none" stroke="url(#cosHeroRay)" strokeWidth="1.6" />
-    <path d="M83,64 C180,64 260,280 320,280" fill="none" stroke="rgba(88,41,199,.8)" strokeWidth="1.6" strokeDasharray="7 160" style={{ animation: "cosray167 3.2s linear infinite", animationDelay: "0.00s" }} />
+    <path d="M83,64 C180,64 260,280 320,280" fill="none" stroke="rgba(0,87,255,.8)" strokeWidth="1.6" strokeDasharray="7 160" style={{ animation: "cosray167 3.2s linear infinite", animationDelay: "0.00s" }} />
     <path d="M83,172 C180,172 260,280 320,280" fill="none" stroke="url(#cosHeroRay)" strokeWidth="1.6" />
-    <path d="M83,172 C180,172 260,280 320,280" fill="none" stroke="rgba(88,41,199,.8)" strokeWidth="1.6" strokeDasharray="7 160" style={{ animation: "cosray167 3.2s linear infinite", animationDelay: "0.64s" }} />
+    <path d="M83,172 C180,172 260,280 320,280" fill="none" stroke="rgba(0,87,255,.8)" strokeWidth="1.6" strokeDasharray="7 160" style={{ animation: "cosray167 3.2s linear infinite", animationDelay: "0.64s" }} />
     <path d="M83,280 C180,280 260,280 320,280" fill="none" stroke="url(#cosHeroRay)" strokeWidth="1.6" />
-    <path d="M83,280 C180,280 260,280 320,280" fill="none" stroke="rgba(88,41,199,.8)" strokeWidth="1.6" strokeDasharray="7 160" style={{ animation: "cosray167 3.2s linear infinite", animationDelay: "1.28s" }} />
+    <path d="M83,280 C180,280 260,280 320,280" fill="none" stroke="rgba(0,87,255,.8)" strokeWidth="1.6" strokeDasharray="7 160" style={{ animation: "cosray167 3.2s linear infinite", animationDelay: "1.28s" }} />
     <path d="M83,388 C180,388 260,280 320,280" fill="none" stroke="url(#cosHeroRay)" strokeWidth="1.6" />
-    <path d="M83,388 C180,388 260,280 320,280" fill="none" stroke="rgba(88,41,199,.8)" strokeWidth="1.6" strokeDasharray="7 160" style={{ animation: "cosray167 3.2s linear infinite", animationDelay: "1.92s" }} />
+    <path d="M83,388 C180,388 260,280 320,280" fill="none" stroke="rgba(0,87,255,.8)" strokeWidth="1.6" strokeDasharray="7 160" style={{ animation: "cosray167 3.2s linear infinite", animationDelay: "1.92s" }} />
     <path d="M83,496 C180,496 260,280 320,280" fill="none" stroke="url(#cosHeroRay)" strokeWidth="1.6" />
-    <path d="M83,496 C180,496 260,280 320,280" fill="none" stroke="rgba(88,41,199,.8)" strokeWidth="1.6" strokeDasharray="7 160" style={{ animation: "cosray167 3.2s linear infinite", animationDelay: "2.56s" }} />
+    <path d="M83,496 C180,496 260,280 320,280" fill="none" stroke="rgba(0,87,255,.8)" strokeWidth="1.6" strokeDasharray="7 160" style={{ animation: "cosray167 3.2s linear infinite", animationDelay: "2.56s" }} />
     
     <circle cx="332" cy="280" r="22" fill="url(#cosHeroNode)" />
-    <circle cx="332" cy="280" r="30" fill="none" stroke="rgba(88,41,199,.3)" strokeWidth="1.5" style={{ animation: "cosglow 3s ease-in-out infinite", transformOrigin: "332px 280px" }} />
-    <path d="M8 5v14l11-7z" transform="translate(325,271)" fill="#140f2b" style={{ display: "none" }} />
+    <circle cx="332" cy="280" r="30" fill="none" stroke="rgba(0,87,255,.3)" strokeWidth="1.5" style={{ animation: "cosglow 3s ease-in-out infinite", transformOrigin: "332px 280px" }} />
+    <path d="M8 5v14l11-7z" transform="translate(325,271)" fill="#0c1230" style={{ display: "none" }} />
     <g transform="translate(324,272)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg></g>
-    <line x1="362" y1="280" x2="504" y2="280" stroke="#c3c9d4" strokeWidth="1.6" />
+    <line x1="362" y1="280" x2="504" y2="280" stroke="#c5cbdc" strokeWidth="1.6" />
     <line x1="362" y1="280" x2="504" y2="280" stroke="url(#cosHeroBeam)" strokeWidth="2" strokeDasharray="7 83" style={{ animation: "cosbeam 3.2s linear infinite" }} />
     </svg>
   );

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Reveal } from "@/components/motion/reveal";
 import { SiteFooter } from "@/components/site/site-footer";
+import { Eyebrow } from "@/components/site/section";
 import { SiteHeader } from "@/components/site/site-header";
 import { SITE } from "@/lib/site";
 
@@ -32,16 +33,14 @@ export function LegalPage({
     <>
       <SiteHeader />
       <main className="w-full">
-        <section className="border-b border-line bg-white">
+        <section className="band-wash border-b border-line">
           <div className="mx-auto max-w-[1240px] px-5 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-14">
             <Reveal>
-              <div className="text-[12px] leading-[1.4] font-medium tracking-[0.22em] text-ink-soft uppercase">
-                Legal
-              </div>
-              <h1 className="font-display mt-6 mb-0 max-w-[20ch] text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.06] font-semibold tracking-[-0.025em] text-ink">
+              <Eyebrow>Legal</Eyebrow>
+              <h1 className="font-display mt-6 mb-0 max-w-[20ch] text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.06] font-bold tracking-[-0.025em] text-ink">
                 {title}
               </h1>
-              <p className="mt-5 mb-0 max-w-[62ch] text-[17px] leading-[26px] text-ink-muted text-pretty sm:mt-6 sm:text-[18px] sm:leading-[28px]">
+              <p className="mt-5 mb-0 max-w-[62ch] text-[17px] leading-[1.65] text-ink-soft text-pretty sm:mt-6 sm:text-[18px]">
                 {summary}
               </p>
               <p className="mt-6 mb-0 text-[14px] leading-[21px] text-ink-faint">
@@ -69,7 +68,7 @@ export function LegalPage({
                     </span>
                     <Link
                       href={`#${entry.id}`}
-                      className="text-[13px] leading-5 text-ink-muted hover:text-purple"
+                      className="text-[13px] leading-5 text-ink-muted hover:text-brand"
                     >
                       {entry.label}
                     </Link>

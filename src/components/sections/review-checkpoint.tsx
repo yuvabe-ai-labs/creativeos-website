@@ -9,7 +9,7 @@ export function ReviewCheckpoint() {
     <Section index="03" eyebrow="Catch errors while they are cheap" className="bg-white">
       <div>
         <Reveal>
-          <SectionHeading className="max-w-[22ch]">
+          <SectionHeading>
             Catch mistakes early, before they get expensive.
           </SectionHeading>
           <SectionLede>

@@ -1,15 +1,22 @@
 import { Reveal } from "@/components/motion/reveal";
 import { CtaLink } from "@/components/site/cta-link";
+import { HEADING_MEASURE } from "@/components/site/section";
+import { cn } from "@/lib/utils";
 
 export function FinalCta() {
   return (
-    <section className="bg-canvas">
+    <section className="band-wash">
       <div className="mx-auto max-w-[1240px] px-5 pt-20 pb-24 sm:px-8 sm:pt-28 sm:pb-30">
-        <Reveal className="max-w-[780px]">
-          <h2 className="font-display m-0 text-[clamp(1.9rem,3.2vw,3rem)] leading-[1.06] font-semibold tracking-[-0.025em]">
+        <Reveal>
+          <h2
+            className={cn(
+              "font-display m-0 text-[clamp(2.125rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.025em] text-ink",
+              HEADING_MEASURE,
+            )}
+          >
             Your next D2C creative should not start from zero.
           </h2>
-          <p className="mt-5 mb-0 text-[17px] leading-[26px] text-ink-muted text-pretty sm:mt-[22px] sm:text-[18px] sm:leading-[28px]">
+          <p className="mt-5 mb-0 max-w-[780px] text-[17px] leading-[1.65] text-ink-soft text-pretty sm:mt-[22px] sm:text-[18px]">
             Pilot with one brand. Measure time, retries, and cost against your
             current process.
           </p>

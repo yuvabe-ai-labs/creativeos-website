@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 type CtaLinkProps = {
   href: string;
   children: React.ReactNode;
-  /** `solid` is the purple primary action; `outline` is the paired secondary. */
+  /** `solid` is the brand-blue primary action; `outline` is the paired secondary. */
   tone?: "solid" | "outline";
   /** `compact` is the smaller variant used in the sticky header. */
   size?: "default" | "compact";
@@ -16,7 +16,7 @@ type CtaLinkProps = {
 };
 
 const TONE = {
-  solid: "bg-purple text-white hover:bg-purple-deep",
+  solid: "bg-brand text-white hover:bg-brand-deep",
   outline: "border-line-strong bg-white text-ink hover:bg-surface",
 } as const;
 
@@ -49,7 +49,7 @@ export function CtaLink({
       asChild
       variant={tone === "solid" ? "default" : "outline"}
       className={cn(
-        "h-auto rounded-lg font-medium leading-none whitespace-nowrap",
+        "h-auto rounded-[10px] font-semibold leading-none whitespace-nowrap",
         TONE[tone],
         SIZE[size],
         className,

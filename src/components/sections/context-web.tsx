@@ -7,8 +7,8 @@ import { Section, SectionHeading, SectionLede } from "@/components/site/section"
 /*
   Section 01 as "The String": the Weave-pattern organic scatter, telling the
   context argument. Seven context chips — each with a reference thumbnail —
-  hang on the left; one purple comet strings them together into the asset at
-  the centre; three amber dots then fan out to named deliverables that light
+  hang on the left; one brand-blue comet strings them together into the asset
+  at the centre; three amber dots then fan out to named deliverables that light
   up as they land. Set once, inherited by every asset — said in one 9s loop.
 
   HTML overlays and the SVG underlay share one coordinate system: the SVG is
@@ -108,18 +108,18 @@ const BLOOM: Array<{
   border: string;
 }> = [
   // around the Reel
-  { x: 1105, y: 75, w: 60, ratio: "3 / 4", blur: 1, delay: 0, border: "rgba(88,41,199,.45)" },
-  { x: 1130, y: 190, w: 48, ratio: "1 / 1", blur: 1.5, delay: 0, border: "rgba(150,136,192,.55)" },
-  { x: 920, y: 120, w: 40, ratio: "9 / 16", blur: 2, delay: 0, border: "rgba(88,41,199,.4)" },
+  { x: 1105, y: 75, w: 60, ratio: "3 / 4", blur: 1, delay: 0, border: "rgba(0,87,255,.45)" },
+  { x: 1130, y: 190, w: 48, ratio: "1 / 1", blur: 1.5, delay: 0, border: "rgba(77,137,255,.55)" },
+  { x: 920, y: 120, w: 40, ratio: "9 / 16", blur: 2, delay: 0, border: "rgba(0,87,255,.4)" },
   // around the Post
-  { x: 950, y: 320, w: 54, ratio: "1 / 1", blur: 1, delay: 0, border: "rgba(88,41,199,.45)" },
-  { x: 1150, y: 350, w: 66, ratio: "4 / 5", blur: 0.5, delay: 0, border: "rgba(88,41,199,.5)" },
-  { x: 1145, y: 455, w: 44, ratio: "1 / 1", blur: 2, delay: 0, border: "rgba(150,136,192,.55)" },
-  { x: 945, y: 445, w: 38, ratio: "3 / 4", blur: 2.5, delay: 0, border: "rgba(150,136,192,.5)" },
+  { x: 950, y: 320, w: 54, ratio: "1 / 1", blur: 1, delay: 0, border: "rgba(0,87,255,.45)" },
+  { x: 1150, y: 350, w: 66, ratio: "4 / 5", blur: 0.5, delay: 0, border: "rgba(0,87,255,.5)" },
+  { x: 1145, y: 455, w: 44, ratio: "1 / 1", blur: 2, delay: 0, border: "rgba(77,137,255,.55)" },
+  { x: 945, y: 445, w: 38, ratio: "3 / 4", blur: 2.5, delay: 0, border: "rgba(77,137,255,.5)" },
   // around the Story
-  { x: 925, y: 565, w: 52, ratio: "4 / 5", blur: 1, delay: 0, border: "rgba(88,41,199,.45)" },
-  { x: 1110, y: 520, w: 62, ratio: "1 / 1", blur: 0.8, delay: 0, border: "rgba(88,41,199,.5)" },
-  { x: 1105, y: 645, w: 46, ratio: "3 / 4", blur: 1.8, delay: 0, border: "rgba(150,136,192,.55)" },
+  { x: 925, y: 565, w: 52, ratio: "4 / 5", blur: 1, delay: 0, border: "rgba(0,87,255,.45)" },
+  { x: 1110, y: 520, w: 62, ratio: "1 / 1", blur: 0.8, delay: 0, border: "rgba(0,87,255,.5)" },
+  { x: 1105, y: 645, w: 46, ratio: "3 / 4", blur: 1.8, delay: 0, border: "rgba(77,137,255,.55)" },
 ];
 
 /* A softened S — four shallow bends past the alternating steps, entering the
@@ -145,11 +145,11 @@ export function ContextWeb() {
       id="context"
       index="01"
       eyebrow="The hidden cost of AI production"
-      className="bg-white [background-image:radial-gradient(60%_52%_at_86%_16%,rgba(150,136,192,.24),transparent),radial-gradient(48%_42%_at_8%_88%,rgba(255,202,45,.16),transparent),radial-gradient(rgba(148,163,184,.2)_1px,transparent_1px)] [background-size:auto,auto,26px_26px]"
+      shapes="context"
     >
       <div>
         <Reveal>
-          <SectionHeading className="max-w-[22ch]">
+          <SectionHeading>
             String the context together once.
           </SectionHeading>
           <SectionLede>
@@ -183,14 +183,14 @@ export function ContextWeb() {
             >
               {/* Static geometry, barely there. */}
               {[THREAD, ...FANS].map((d) => (
-                <path key={d} d={d} stroke="rgba(17,24,39,.08)" strokeWidth="1" />
+                <path key={d} d={d} stroke="rgba(12,18,48,.08)" strokeWidth="1" />
               ))}
 
               {/* The string: trail drawn in behind the dot. */}
               <path
                 d={THREAD}
                 pathLength={100}
-                stroke="rgba(88,41,199,.35)"
+                stroke="rgba(0,87,255,.35)"
                 strokeWidth="1.5"
                 strokeDasharray="100 100"
                 style={{ animation: "coswebTrail 7s linear infinite" }}
@@ -198,7 +198,7 @@ export function ContextWeb() {
               <path
                 d={THREAD}
                 pathLength={100}
-                stroke="#5829c7"
+                stroke="#0057ff"
                 strokeWidth="6"
                 strokeLinecap="round"
                 strokeDasharray="4 100"
@@ -246,10 +246,10 @@ export function ContextWeb() {
               >
                 {chip.wordmark ? (
                   <span
-                    className="flex shrink-0 flex-col items-center justify-center gap-1.5 rounded-[12px] bg-[#f6f1e7] shadow-[0_8px_24px_rgba(11,15,25,.14)] ring-1 ring-black/5"
+                    className="flex shrink-0 flex-col items-center justify-center gap-1.5 rounded-[12px] bg-[#f6f1e7] shadow-[0_8px_24px_rgba(12,18,48,.14)] ring-1 ring-black/5"
                     style={{ width: chip.size, height: chip.size }}
                   >
-                    <span className="font-display text-[20px] leading-none font-semibold tracking-[-0.02em] text-ink">
+                    <span className="font-display text-[20px] leading-none font-bold tracking-[-0.02em] text-ink">
                       Mender
                     </span>
                     <span className="text-[6.5px] leading-none font-medium tracking-[0.3em] text-ink-soft uppercase">
@@ -259,7 +259,7 @@ export function ContextWeb() {
                 ) : null}
                 {chip.thumb ? (
                   <span
-                    className="relative block shrink-0 overflow-hidden rounded-[12px] shadow-[0_8px_24px_rgba(11,15,25,.14)] ring-1 ring-black/5"
+                    className="relative block shrink-0 overflow-hidden rounded-[12px] shadow-[0_8px_24px_rgba(12,18,48,.14)] ring-1 ring-black/5"
                     style={{ width: chip.size, height: chip.size }}
                   >
                     <Image
@@ -272,7 +272,7 @@ export function ContextWeb() {
                   </span>
                 ) : null}
                 <span
-                  className="rounded-full bg-white px-4 py-2 text-[13px] leading-none font-medium whitespace-nowrap text-ink-muted ring-1 ring-line shadow-[0_2px_10px_rgba(11,15,25,.07)]"
+                  className="rounded-full bg-white px-4 py-2 text-[13px] leading-none font-medium whitespace-nowrap text-ink ring-1 ring-line shadow-[0_4px_14px_rgba(12,18,48,.06)]"
                   style={{
                     animation: "coswebChip 7s linear infinite",
                     animationDelay: `-${7 - chip.arrival}s`,
@@ -291,9 +291,9 @@ export function ContextWeb() {
               style={pct(640, 340)}
             >
               {[
-                { color: "rgba(88,41,199,.5)", delay: "0s" },
+                { color: "rgba(0,87,255,.5)", delay: "0s" },
                 { color: "rgba(227,169,0,.5)", delay: "0.12s" },
-                { color: "rgba(150,136,192,.45)", delay: "0.24s" },
+                { color: "rgba(77,137,255,.45)", delay: "0.24s" },
               ].map((beam) => (
                 <span
                   key={beam.delay}
@@ -309,7 +309,7 @@ export function ContextWeb() {
               <div className="absolute -top-7 left-1/2 -translate-x-1/2 text-[11px] leading-none font-medium tracking-[0.14em] whitespace-nowrap text-ink-soft uppercase">
                 Image reference
               </div>
-              <div className="relative h-full w-full rounded-[18px] border-2 border-dashed border-purple/35">
+              <div className="relative h-full w-full rounded-[18px] border-2 border-dashed border-brand/35">
                 {/* Skeleton: the grey fill and its sweep exist only for the
                     ~1s shimmer window after the dot arrives. */}
                 <div
@@ -328,7 +328,7 @@ export function ContextWeb() {
                   />
                 </div>
                 <div
-                  className="absolute -inset-[2px] overflow-hidden rounded-[18px] border-2 border-purple/50 shadow-[0_24px_60px_rgba(11,15,25,.18)]"
+                  className="absolute -inset-[2px] overflow-hidden rounded-[18px] border-2 border-brand/50 shadow-[0_24px_60px_rgba(12,18,48,.18)]"
                   style={{ animation: "coswebImg 7s linear infinite" }}
                 >
                   <Image
@@ -355,7 +355,7 @@ export function ContextWeb() {
                   transform: "translate(-50%, -50%)",
                   borderColor: b.border,
                   backgroundImage:
-                    "linear-gradient(135deg, rgba(88,41,199,.22), rgba(150,136,192,.08))",
+                    "linear-gradient(135deg, rgba(0,87,255,.22), rgba(77,137,255,.08))",
                   filter: `blur(${b.blur}px)`,
                   animation: "coswebEcho 7s linear infinite",
                   animationDelay: `${b.delay}s`,
@@ -372,11 +372,11 @@ export function ContextWeb() {
                 style={{ ...pct(out.x, out.y), width: out.w }}
               >
                 <div
-                  className="relative w-full rounded-[14px] border-2 border-dashed border-purple/35"
+                  className="relative w-full rounded-[14px] border-2 border-dashed border-brand/35"
                   style={{ aspectRatio: out.ratio }}
                 >
                   <div
-                    className="absolute -inset-[2px] overflow-hidden rounded-[14px] shadow-[0_10px_22px_rgba(88,41,199,.38)] ring-1 ring-black/5"
+                    className="absolute -inset-[2px] overflow-hidden rounded-[14px] shadow-[0_10px_22px_rgba(0,87,255,.38)] ring-1 ring-black/5"
                     style={{ animation: "coswebFlash 7s linear infinite" }}
                   >
                     <Image
@@ -419,13 +419,13 @@ export function ContextWeb() {
               {CHIPS.map((chip) => (
                 <span
                   key={chip.label}
-                  className="rounded-full bg-white px-3.5 py-2 text-[12px] leading-none font-medium text-ink-muted ring-1 ring-line shadow-[0_2px_10px_rgba(11,15,25,.07)]"
+                  className="rounded-full bg-white px-3.5 py-2 text-[12px] leading-none font-medium text-ink ring-1 ring-line shadow-[0_4px_14px_rgba(12,18,48,.06)]"
                 >
                   {chip.label}
                 </span>
               ))}
             </div>
-            <div className="relative mx-auto mt-8 aspect-square w-full max-w-[300px] overflow-hidden rounded-[18px] shadow-[0_24px_60px_rgba(11,15,25,.18)] ring-1 ring-black/5">
+            <div className="relative mx-auto mt-8 aspect-square w-full max-w-[300px] overflow-hidden rounded-[18px] shadow-[0_24px_60px_rgba(12,18,48,.18)] ring-1 ring-black/5">
               <Image
                 src="/assets/hero/placeholder-11.jpg"
                 alt="The asset on the canvas"
@@ -440,7 +440,7 @@ export function ContextWeb() {
                    inside a 320px viewport's 280px of content width. */
                 <div key={out.caption} className="w-[28%] max-w-[96px]">
                   <div
-                    className="relative w-full overflow-hidden rounded-[12px] shadow-[0_10px_28px_rgba(11,15,25,.14)] ring-1 ring-black/5"
+                    className="relative w-full overflow-hidden rounded-[12px] shadow-[0_10px_28px_rgba(12,18,48,.14)] ring-1 ring-black/5"
                     style={{ aspectRatio: out.ratio }}
                   >
                     <Image

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/reveal";
 import { PilotForm } from "@/components/pilot/pilot-form";
 import { SiteFooter } from "@/components/site/site-footer";
+import { Eyebrow } from "@/components/site/section";
 import { SiteHeader } from "@/components/site/site-header";
 import { SITE } from "@/lib/site";
 import { planFromQuery } from "@/lib/submissions";
@@ -40,16 +41,14 @@ export default async function PilotPage({
           sitting below the fold. Below `lg` everything stacks in source order,
           which puts the form directly after the headline.
         */}
-        <section className="border-b border-line bg-white">
+        <section className="band-wash border-b border-line">
           <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-10 px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
             <Reveal>
-              <div className="mb-6 text-[12px] leading-[1.4] font-medium tracking-[0.22em] text-ink-soft uppercase">
-                Pilot programme
-              </div>
-              <h1 className="font-display m-0 max-w-[20ch] text-[clamp(2.3rem,4.4vw,3.8rem)] leading-[1.05] font-normal tracking-[-0.03em] text-ink">
+              <Eyebrow className="mb-6">Pilot programme</Eyebrow>
+              <h1 className="font-display m-0 max-w-[20ch] text-[clamp(2.3rem,4.4vw,3.8rem)] leading-[1.05] font-bold tracking-[-0.025em] text-ink">
                 Pilot Plenty with one active D2C brand.
               </h1>
-              <p className="mt-5 mb-0 max-w-[52ch] text-[17px] leading-[26px] text-ink-muted text-pretty sm:mt-[26px] sm:text-[18px] sm:leading-[28px]">
+              <p className="mt-5 mb-0 max-w-[52ch] text-[17px] leading-[1.65] text-ink-soft text-pretty sm:mt-[26px] sm:text-[18px]">
                 One brand. One recurring workflow. Measured against how you
                 produce today — findings shared either way.
               </p>
@@ -60,7 +59,7 @@ export default async function PilotPage({
               <ul className="flex list-none flex-col gap-3 p-0">
                 {FIT.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span className="mt-[7px] size-1.5 flex-none rounded-[2px] bg-purple" />
+                    <span className="mt-[7px] size-1.5 flex-none rounded-[2px] bg-brand" />
                     <span className="text-[15px] leading-[23px] text-ink-muted">
                       {item}
                     </span>

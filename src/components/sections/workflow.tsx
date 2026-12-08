@@ -17,7 +17,7 @@ function ProductionCanvas() {
     // recording, and `object-cover` in a 560px-tall box on a phone crops it to
     // a vertical sliver of the canvas. It keeps the fixed height from `lg`,
     // where 560px and the column width are already close to 16:9.
-    <div className="relative aspect-[16/10] bg-[#120d26] lg:aspect-auto lg:h-[560px]">
+    <div className="relative aspect-[16/10] bg-surface lg:aspect-auto lg:h-[560px]">
       <video
         src={DEMO_VIDEO_SRC}
         autoPlay
@@ -32,9 +32,8 @@ function ProductionCanvas() {
 }
 
 /*
-  The section runs dark: the loop draws directly on the night canvas — no
-  panel — the same staging as the hero, with the dot grid vignetted behind
-  the capsule and one purple wash off the top-right corner.
+  The loop draws directly on the band's wash — no panel — with the board's
+  workflow shapes (an outlined tile off the left, a ring top-right) behind it.
 */
 export function Workflow() {
   return (
@@ -42,27 +41,27 @@ export function Workflow() {
       id="workflow"
       index="03"
       eyebrow="How it works"
-      tone="dark"
-      className="[background-image:radial-gradient(52%_44%_at_84%_0%,rgba(88,41,199,.28),transparent),radial-gradient(rgba(255,255,255,.05)_1px,transparent_1px)] [background-size:auto,26px_26px]"
+      shapes="workflow"
     >
       <div>
         <Reveal>
-          <SectionHeading className="max-w-[22ch] text-white">
+          <SectionHeading>
             Work compounds instead of restarting.
           </SectionHeading>
         </Reveal>
 
         {/*
-          The capsule loop from Sales Deck slide 03. Its viewBox is 1560x560
+          The capsule loop from Sales Deck slide 03. Its viewBox is 1560 wide
           and the stage labels sit at 19-20px, so it needs roughly 1160px to
           stay legible — below `lg` the upright redraw runs instead. It used to
           scroll sideways inside an 860px box, which cut "Produce the asset"
-          off the edge; half a loop is not a loop.
+          off the edge; half a loop is not a loop. No top padding: the loop
+          sits close under its heading, as section 02's lens does.
         */}
         <Reveal delay={0.08}>
-          <div data-signal-flow className="mt-10 sm:mt-[52px]">
-            <div className="hidden px-4 py-6 lg:block">
-              <WorkflowCapsuleLoop tone="dark" />
+          <div data-signal-flow className="mt-8 sm:mt-10">
+            <div className="hidden px-4 pb-6 lg:block">
+              <WorkflowCapsuleLoop />
             </div>
             <div className="lg:hidden">
               <WorkflowCapsuleLoopStacked />
@@ -70,15 +69,15 @@ export function Workflow() {
           </div>
         </Reveal>
 
-        {/* The one framed thing in the band: the window awaiting the real
-            canvas capture, drawn as night glass rather than the light panel. */}
+        {/* The one framed thing in the band: the window holding the canvas
+            capture, a white frame lifted off the wash. */}
         <Reveal delay={0.08}>
-          <div className="mt-9 overflow-hidden rounded-[16px] bg-[#1a1237] shadow-[0_24px_70px_rgba(0,0,0,.35)] ring-1 ring-white/10">
-            <div className="flex items-center gap-2.5 border-b border-white/10 px-5 py-3.5">
-              <span className="size-[9px] rounded-full bg-white/15" />
-              <span className="size-[9px] rounded-full bg-white/15" />
-              <span className="size-[9px] rounded-full bg-white/15" />
-              <span className="ml-2 text-[12px] leading-none text-white/40">
+          <div className="mt-9 overflow-hidden rounded-[16px] border border-line bg-white shadow-[0_24px_60px_rgba(12,18,48,.12)]">
+            <div className="flex items-center gap-2.5 border-b border-line px-5 py-3.5">
+              <span className="size-[9px] rounded-full bg-line" />
+              <span className="size-[9px] rounded-full bg-line" />
+              <span className="size-[9px] rounded-full bg-line" />
+              <span className="ml-2 text-[13px] leading-none text-ink-soft">
                 The production canvas
               </span>
             </div>

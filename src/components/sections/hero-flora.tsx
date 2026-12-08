@@ -1,13 +1,16 @@
 import Image from "next/image";
 
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { BandShapes } from "@/components/site/band-shapes";
 import { CtaLink } from "@/components/site/cta-link";
 
 /*
-  The Flora-pattern hero: a dark stage where the work is the colour.
+  The Flora-pattern hero: a white stage where the work is the colour.
 
-  Ground is the night token with the light hero's three aurora washes re-tuned
-  for dark; scattered output cards orbit a centered headline. Every image is a
+  Ground is white with the v1 board's hero shapes — a brand disc off the top
+  right, a ring off the left, one slanted rule across the floor — and the
+  canvas dot grid and comet rays drawn in brand tints over it; scattered
+  output cards orbit a centered headline. Every image is a
   placeholder (public/assets/hero/placeholder-*) awaiting real Plenty
   output — swap the files, keep the frames.
 
@@ -138,7 +141,7 @@ function MobileCluster() {
           }}
         >
           <div
-            className="relative h-full w-full overflow-hidden rounded-[14px] shadow-[0_18px_50px_rgba(0,0,0,.5)] ring-1 ring-white/10"
+            className="relative h-full w-full overflow-hidden rounded-[14px] shadow-[0_14px_34px_rgba(12,18,48,.18)] ring-1 ring-black/5"
             style={{
               rotate: `${card.rotate}deg`,
               animation: `cosfloat ${card.float} ease-in-out infinite`,
@@ -170,18 +173,9 @@ function MobileCluster() {
 
 export function HeroFlora() {
   return (
-    <section
-      className="relative flex min-h-[94svh] flex-col overflow-hidden bg-night"
-      style={{
-        backgroundImage: [
-          // The light hero's washes, inverted for the stage: same hues, glow tuning.
-          "radial-gradient(52% 44% at 82% 12%, rgba(88,41,199,.34) 0%, rgba(88,41,199,0) 100%)",
-          "radial-gradient(44% 38% at 10% 86%, rgba(255,202,45,.13) 0%, rgba(255,202,45,0) 100%)",
-          "radial-gradient(38% 34% at 38% 0%, rgba(148,219,228,.12) 0%, rgba(148,219,228,0) 100%)",
-          "radial-gradient(60% 52% at 50% 118%, rgba(150,136,192,.18) 0%, rgba(150,136,192,0) 100%)",
-        ].join(","),
-      }}
-    >
+    <section className="relative flex min-h-[94svh] flex-col overflow-hidden border-b border-line bg-white">
+      <BandShapes variant="hero" />
+
       {/* The canvas: a faint dot grid over the whole stage, vignetted so the
           corners fall away and the centre reads as the lit part of the table. */}
       <div
@@ -189,7 +183,7 @@ export function HeroFlora() {
         className="absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px)",
+            "radial-gradient(rgba(0,87,255,.09) 1px, transparent 1px)",
           backgroundSize: "26px 26px",
           WebkitMaskImage:
             "radial-gradient(90% 80% at 50% 45%, #000 40%, transparent 100%)",
@@ -215,12 +209,12 @@ export function HeroFlora() {
           { d: "M1480 780 C 1140 700, 930 570, 760 490", delay: "-6.3s" },
         ].map((ray) => (
           <g key={ray.d}>
-            <path d={ray.d} stroke="rgba(150,136,192,.13)" strokeWidth="1" />
+            <path d={ray.d} stroke="rgba(0,87,255,.12)" strokeWidth="1" />
             <path
               d={ray.d}
               pathLength={300}
-              stroke="rgba(255,255,255,.55)"
-              strokeWidth="1.5"
+              stroke="#0057ff"
+              strokeWidth="2.25"
               strokeLinecap="round"
               strokeDasharray="6 300"
               style={{
@@ -246,7 +240,7 @@ export function HeroFlora() {
             }}
           >
             <div
-              className="relative h-full w-full overflow-hidden rounded-[18px] shadow-[0_24px_70px_rgba(0,0,0,.5)] ring-1 ring-white/10"
+              className="relative h-full w-full overflow-hidden rounded-[18px] shadow-[0_14px_34px_rgba(12,18,48,.18)] ring-1 ring-black/5"
               style={{
                 animation: `cosfloat ${card.float} ease-in-out infinite`,
                 animationDelay: `-${card.delay * 4}s`,
@@ -274,32 +268,21 @@ export function HeroFlora() {
       <div className="relative z-[2] mx-auto flex w-full max-w-[860px] flex-1 flex-col items-center justify-center px-5 pt-14 pb-14 text-center sm:px-6 md:pt-[140px] md:pb-16">
         <MobileCluster />
         <RevealGroup>
-          <RevealItem className="mb-6 text-[12px] leading-[1.4] font-medium tracking-[0.24em] text-lavender uppercase">
+          <RevealItem className="mb-6 flex items-center justify-center text-[12px] leading-[1.4] font-semibold tracking-[0.12em] text-ink-soft uppercase">
             Built for high-volume D2C agencies
           </RevealItem>
 
           <RevealItem>
-            <h1 className="font-display m-0 text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[1.04] font-normal tracking-[-0.03em] text-balance text-white">
+            <h1 className="font-display m-0 text-[clamp(2.5rem,5.6vw,4.5rem)] leading-[1.04] font-bold tracking-[-0.025em] text-balance text-ink">
               Produce D2C content at the speed of the{" "}
               <span className="whitespace-nowrap">
-                <span
-                  className="inline-block pb-[0.04em]"
-                  style={{
-                    backgroundImage: "linear-gradient(#ffca2d,#ffca2d)",
-                    backgroundRepeat: "no-repeat",
-                    backgroundSize: "100% .12em",
-                    backgroundPosition: "0 90%",
-                  }}
-                >
-                  market
-                </span>
-                .
+                <span className="sun-underline inline-block">market</span>.
               </span>
             </h1>
           </RevealItem>
 
           <RevealItem>
-            <p className="mx-auto mt-6 mb-0 max-w-[46ch] text-[17px] leading-[27px] text-pretty text-white/64">
+            <p className="mx-auto mt-6 mb-0 max-w-[46ch] text-[17px] leading-[1.65] text-pretty text-ink-soft">
               Reels and static posts for D2C brands — produced with your brand
               context, your market, and your past work already in place.
             </p>
@@ -309,7 +292,7 @@ export function HeroFlora() {
             <CtaLink
               href="/pilot"
               withArrow={false}
-              className="rounded-full bg-yellow px-7 py-[15px] text-ink hover:bg-[#ffd75c]"
+              className="rounded-full px-7 py-[15px]"
             >
               Pilot Plenty with One Brand
             </CtaLink>
@@ -317,7 +300,7 @@ export function HeroFlora() {
               href="#workflow"
               tone="outline"
               withArrow={false}
-              className="rounded-full border-white/25 bg-transparent text-white hover:bg-white/10"
+              className="rounded-full border-brand/40 bg-transparent text-ink hover:bg-brand/5"
             >
               See How It Works
             </CtaLink>
@@ -327,7 +310,7 @@ export function HeroFlora() {
 
       {/* The floor of the stage: the hero diagram's caption, carried over. */}
       <div className="relative z-[2] mx-auto w-full max-w-[1240px] px-5 pb-10 sm:px-8 sm:pb-12">
-        <p className="m-0 text-center text-[12px] leading-[1.9] font-medium tracking-[0.24em] text-white/50 uppercase">
+        <p className="m-0 text-center text-[12px] leading-[1.9] font-semibold tracking-[0.12em] text-ink-soft uppercase">
           Everything the agency knows,
           <br />
           in every asset.

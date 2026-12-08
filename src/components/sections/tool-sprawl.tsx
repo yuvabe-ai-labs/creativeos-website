@@ -18,7 +18,7 @@ export function ToolSprawl() {
               asset, five tools." named the pain and left the product unsaid —
               the odd one out among 03, 04 and 05, which all lead with what
               Plenty does. "Canvas" is the lede's own word for it. */}
-          <SectionHeading className="max-w-[24ch]">
+          <SectionHeading>
             One canvas, not five tools.
           </SectionHeading>
           <SectionLede>

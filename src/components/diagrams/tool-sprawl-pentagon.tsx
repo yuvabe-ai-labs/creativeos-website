@@ -27,7 +27,7 @@ const LEGS = [
 export function ToolSprawlPentagon() {
   return (
     <svg viewBox="0 0 800 470" className="block h-auto w-full" aria-hidden="true">
-      <g fill="none" stroke="#c3c9d4" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 14">
+      <g fill="none" stroke="#c5cbdc" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 14">
         {LEGS.map((leg, i) => (
           <line key={i} x1={leg.x1} y1={leg.y1} x2={leg.x2} y2={leg.y2} />
         ))}
@@ -47,14 +47,14 @@ export function ToolSprawlPentagon() {
       </g>
       {TOOLS.map((tool) => (
         <g key={tool.name}>
-          <circle cx={tool.cx} cy={tool.cy} r="40" fill="#fff" stroke="#e5e7eb" strokeWidth="2" />
+          <circle cx={tool.cx} cy={tool.cy} r="40" fill="#fff" stroke="#e1e4ef" strokeWidth="2" />
           <image href={`/assets/${tool.logo}.png`} x={tool.x} y={tool.y} width={tool.w} height={tool.h} preserveAspectRatio="xMidYMid meet" />
           <text
             x={tool.label.x}
             y={tool.label.y}
             textAnchor={tool.label.anchor}
             style={{ fontWeight: "500", fontSize: "20px" }}
-            fill="#6b7280"
+            fill="#5b6282"
           >
             {tool.name}
           </text>

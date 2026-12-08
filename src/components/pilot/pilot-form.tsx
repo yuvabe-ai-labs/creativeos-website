@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
   rule does not apply.
 */
 const FIELD =
-  "w-full rounded-[4px] border border-line-strong bg-surface px-3 py-[11px] text-[16px] leading-[21px] text-ink outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink-faint focus:border-purple focus:shadow-[0_0_0_3px_rgba(88,41,199,0.10)] sm:py-[9px] sm:text-[14px]";
+  "w-full rounded-[4px] border border-line-strong bg-surface px-3 py-[11px] text-[16px] leading-[21px] text-ink outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink-faint focus:border-brand focus:shadow-[0_0_0_3px_rgba(0,87,255,0.10)] sm:py-[9px] sm:text-[14px]";
 
 const CARD =
   "panel p-5 sm:p-7";
@@ -53,7 +53,7 @@ function Success({ onReset }: { onReset: () => void }) {
       <div className="flex size-9 items-center justify-center rounded-full bg-[#eaf6d8] text-[#335c12]">
         <Check className="size-[18px]" strokeWidth={2.4} aria-hidden="true" />
       </div>
-      <h2 className="font-display mt-4 mb-0 text-[19px] leading-7 font-semibold tracking-[-0.015em] text-ink">
+      <h2 className="font-display mt-4 mb-0 text-[19px] leading-7 font-bold tracking-[-0.015em] text-ink">
         Message received
       </h2>
       <p className="mt-2 mb-0 text-[14px] leading-[21px] text-ink-soft">
@@ -62,7 +62,7 @@ function Success({ onReset }: { onReset: () => void }) {
       <button
         type="button"
         onClick={onReset}
-        className="mt-6 text-[13px] leading-none font-medium text-purple underline underline-offset-4 hover:text-purple-deep"
+        className="mt-6 text-[13px] leading-none font-medium text-brand underline underline-offset-4 hover:text-brand-deep"
       >
         Send another
       </button>
@@ -126,7 +126,7 @@ export function PilotForm({ defaultPlan }: { defaultPlan: Plan }) {
   return (
     <div className={CARD}>
       <div className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
-        <h2 className="font-display m-0 text-[19px] leading-none font-semibold tracking-[-0.015em] text-ink">
+        <h2 className="font-display m-0 text-[19px] leading-none font-bold tracking-[-0.015em] text-ink">
           Talk to us
         </h2>
         <span className="text-[11px] leading-none font-semibold tracking-[0.1em] text-ink-faint uppercase">
@@ -227,7 +227,7 @@ export function PilotForm({ defaultPlan }: { defaultPlan: Plan }) {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-[4px] bg-purple px-6 py-[15px] text-[15px] sm:py-[13px] sm:text-[14px] leading-none font-medium tracking-[0.01em] text-white transition-colors duration-150 hover:bg-purple-deep disabled:cursor-not-allowed disabled:opacity-70"
+          className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-[4px] bg-brand px-6 py-[15px] text-[15px] sm:py-[13px] sm:text-[14px] leading-none font-medium tracking-[0.01em] text-white transition-colors duration-150 hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-70"
         >
           {status === "submitting" ? "Sending…" : "Send"}
           {status === "submitting" ? null : (

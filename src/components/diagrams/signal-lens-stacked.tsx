@@ -80,8 +80,8 @@ export function SignalLensStacked() {
     >
       <defs>
         <radialGradient id="cosLensGlow-v" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#5829c7" stopOpacity=".16" />
-          <stop offset="1" stopColor="#5829c7" stopOpacity="0" />
+          <stop offset="0" stopColor="#0057ff" stopOpacity=".16" />
+          <stop offset="1" stopColor="#0057ff" stopOpacity="0" />
         </radialGradient>
         {/* The wide lens runs its fill down the tall ellipse; this one runs it
             across the flat one, so the glass still lightens at both edges. */}
@@ -94,7 +94,7 @@ export function SignalLensStacked() {
           gradientUnits="userSpaceOnUse"
         >
           <stop offset="0" stopColor="#ffffff" stopOpacity=".92" />
-          <stop offset=".5" stopColor="#e9e4f6" stopOpacity=".85" />
+          <stop offset=".5" stopColor="#e3ecff" stopOpacity=".85" />
           <stop offset="1" stopColor="#ffffff" stopOpacity=".92" />
         </linearGradient>
         <linearGradient
@@ -105,8 +105,8 @@ export function SignalLensStacked() {
           y2="541"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0" stopColor="#9688c0" />
-          <stop offset="1" stopColor="#5829c7" />
+          <stop offset="0" stopColor="#4d89ff" />
+          <stop offset="1" stopColor="#0057ff" />
         </linearGradient>
       </defs>
 
@@ -119,7 +119,7 @@ export function SignalLensStacked() {
         y="26"
         textAnchor="end"
         style={{ fontWeight: "500", fontSize: "12px", letterSpacing: "2.6px" }}
-        fill="#5829c7"
+        fill="#0057ff"
       >
         MARKET SIGNALS
       </text>
@@ -131,7 +131,7 @@ export function SignalLensStacked() {
           y={s.y}
           textAnchor="end"
           style={{ fontWeight: "500", fontSize: "13px" }}
-          fill="#6b7280"
+          fill="#5b6282"
         >
           {s.label}
         </text>
@@ -144,14 +144,14 @@ export function SignalLensStacked() {
             <path
               d={d}
               fill="none"
-              stroke="#c3c9d4"
+              stroke="#c5cbdc"
               strokeWidth="1.6"
               strokeLinecap="round"
             />
             <path
               d={d}
               fill="none"
-              stroke="#9688c0"
+              stroke="#4d89ff"
               strokeWidth="1.8"
               strokeLinecap="round"
               strokeDasharray="10 130"
@@ -168,7 +168,7 @@ export function SignalLensStacked() {
           cy={s.y - 4}
           r="4.5"
           fill="#fff"
-          stroke="#c3c9d4"
+          stroke="#c5cbdc"
           strokeWidth="1.8"
         />
       ))}
@@ -181,7 +181,7 @@ export function SignalLensStacked() {
         rx="104"
         ry="40"
         fill="url(#cosLensFill-v)"
-        stroke="#5829c7"
+        stroke="#0057ff"
         strokeWidth="2"
       />
       {/* The specular: the wide lens carries it down the left edge, so here it
@@ -199,7 +199,7 @@ export function SignalLensStacked() {
         cy="400"
         rx="104"
         ry="40"
-        fill="rgba(88,41,199,.06)"
+        fill="rgba(0,87,255,.06)"
         style={{ animation: "cosglow 4s ease-in-out infinite", transformOrigin: "160px 400px" }}
       />
       {/* Inside the glass rather than above it: the wide version has clear air
@@ -209,7 +209,7 @@ export function SignalLensStacked() {
         y="405"
         textAnchor="middle"
         style={{ fontWeight: "500", fontSize: "12px", letterSpacing: "2.6px" }}
-        fill="#5829c7"
+        fill="#0057ff"
       >
         BRAND CONTEXT
       </text>
@@ -232,13 +232,13 @@ export function SignalLensStacked() {
         style={{ animation: "cosbeam 2.4s linear infinite" }}
         opacity=".9"
       />
-      <circle cx="160" cy="541" r="9" fill="#5829c7" />
+      <circle cx="160" cy="541" r="9" fill="#0057ff" />
       <circle
         cx="160"
         cy="541"
         r="16"
         fill="none"
-        stroke="rgba(88,41,199,.30)"
+        stroke="rgba(0,87,255,.30)"
         strokeWidth="2"
         style={{ animation: "cosglow 3s ease-in-out infinite", transformOrigin: "160px 541px" }}
       />
@@ -247,7 +247,7 @@ export function SignalLensStacked() {
         y="581"
         textAnchor="middle"
         style={{ fontWeight: "500", fontSize: "12px", letterSpacing: "2.6px" }}
-        fill="#5829c7"
+        fill="#0057ff"
       >
         ONE SHARP DIRECTION
       </text>
@@ -256,7 +256,7 @@ export function SignalLensStacked() {
         y="605"
         textAnchor="middle"
         style={{ fontWeight: "500", fontSize: "13px", letterSpacing: "1px" }}
-        fill="#9688c0"
+        fill="#4d89ff"
       >
         fits the brand and the moment
       </text>

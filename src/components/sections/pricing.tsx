@@ -71,11 +71,11 @@ function PlanCard({ plan }: { plan: Plan }) {
         aria-label={`${plan.name} plan`}
       >
         <div className="flex items-center justify-between gap-3">
-          <h3 className="font-display m-0 text-[20px] leading-none font-semibold tracking-[-0.02em] text-ink">
+          <h3 className="font-display m-0 text-[20px] leading-none font-bold tracking-[-0.02em] text-ink">
             {plan.name}
           </h3>
           {plan.popular ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-purple/30 px-2.5 py-1 text-[12px] leading-none font-medium text-purple">
+            <span className="inline-flex items-center gap-1 rounded-full border border-sun bg-sun px-2.5 py-1 text-[12px] leading-none font-semibold text-ink">
               <Star
                 className="size-3 fill-current"
                 strokeWidth={1.5}
@@ -91,7 +91,7 @@ function PlanCard({ plan }: { plan: Plan }) {
         </p>
 
         <div className="mt-6 flex items-baseline gap-1.5">
-          <span className="font-display text-[34px] leading-none font-semibold tracking-[-0.03em] text-ink">
+          <span className="font-display text-[36px] leading-none font-bold tracking-[-0.025em] text-ink">
             ₹{inr.format(plan.priceInr)}
           </span>
           <span className="text-[14px] leading-none text-ink-soft">
@@ -110,7 +110,7 @@ function PlanCard({ plan }: { plan: Plan }) {
           {plan.features.map((feature) => (
             <li key={feature} className="flex items-start gap-2.5">
               <Check
-                className="mt-[3px] size-4 flex-none text-purple"
+                className="mt-[3px] size-4 flex-none text-brand"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
@@ -128,13 +128,13 @@ function PlanCard({ plan }: { plan: Plan }) {
 export function Pricing() {
   return (
     /*
-      No `bg-white` here, unlike its neighbours: the cards are white, and a
-      white band would erase them.
+      The cards are white on the band's tinted middle, which is what lifts
+      them; the raised one adds the sun edge and halo (globals.css).
     */
-    <Section id="pricing" index="06" eyebrow="Plans and pricing">
+    <Section id="pricing" index="06" eyebrow="Plans and pricing" shapes="pricing">
       <div>
         <Reveal>
-          <SectionHeading className="max-w-[20ch]">
+          <SectionHeading>
             Priced by the volume you actually produce.
           </SectionHeading>
         </Reveal>

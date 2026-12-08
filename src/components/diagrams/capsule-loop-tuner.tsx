@@ -41,7 +41,7 @@ function Knob({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-[110px] accent-yellow"
+        className="w-[110px] accent-sun"
       />
       <span className="w-[38px] text-right tabular-nums text-white/85">{value}</span>
     </label>
@@ -65,7 +65,7 @@ export function CapsuleLoopTuner() {
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center gap-x-7 gap-y-3 rounded-[10px] border border-white/10 bg-white/[.04] px-5 py-3.5 text-[11px] leading-none">
-        <span className="font-semibold tracking-[0.14em] text-yellow/80">
+        <span className="font-semibold tracking-[0.14em] text-sun/80">
           TEMP · GLOW TUNING
         </span>
         <Knob label="Comet opacity" value={travel} min={0} max={1} step={0.01} onChange={setTravel} />

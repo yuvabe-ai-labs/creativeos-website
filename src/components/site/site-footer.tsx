@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { PlentyWordmark } from "@/components/site/plenty-wordmark";
 import { SITE } from "@/lib/site";
 
 const COLUMNS = [
@@ -39,31 +40,28 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-night bg-[linear-gradient(180deg,#1a1237_0%,#0f0c22_100%)]">
+    <footer className="border-t border-line bg-white">
       <RevealGroup className="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:px-8 sm:pt-16 sm:pb-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.1fr]">
         <RevealItem>
-          <div className="mb-[18px]">
-            <span className="font-display text-[19px] leading-none font-medium tracking-[-0.02em] text-white">
-              Plenty
-            </span>
-          </div>
-          <p className="mt-0 mb-6 max-w-[34ch] text-[14px] leading-[21px] text-white/55">
+          <PlentyWordmark className="mb-[18px] h-9 w-[75px]" />
+          <p className="mt-0 mb-6 max-w-[34ch] text-[14px] leading-[21px] text-ink-soft">
             A market-connected creative production system for high-volume D2C
             agencies.
           </p>
-          {/* The source mark is dark-on-transparent; invert it for the night footer. */}
+          {/* The source mark is dark-on-transparent, which is what the white
+              footer wants as-is. */}
           <Image
             src="/assets/yuvabe-logo.png"
             alt="Yuvabe Studios"
             width={171}
             height={28}
-            className="block h-7 w-auto opacity-80 [filter:invert(1)_brightness(2)]"
+            className="block h-7 w-auto"
           />
         </RevealItem>
 
         {COLUMNS.map((column) => (
           <RevealItem key={column.heading} className="flex flex-col gap-1 sm:gap-3">
-            <div className="mb-1 text-[12px] leading-none font-medium tracking-[0.22em] text-white/40 uppercase">
+            <div className="mb-1 text-[12px] leading-none font-semibold tracking-[0.14em] text-ink-soft uppercase">
               {column.heading}
             </div>
             {/* Hash links are native <a>s — the client router is unreliable
@@ -74,7 +72,7 @@ export function SiteFooter() {
                 <Anchor
                   key={link.label}
                   href={link.href}
-                  className="flex min-h-9 items-center text-[14px] leading-none text-white/75 hover:text-white sm:min-h-0"
+                  className="flex min-h-9 items-center text-[14px] leading-none text-ink hover:text-brand sm:min-h-0"
                 >
                   {link.label}
                 </Anchor>
@@ -93,17 +91,17 @@ export function SiteFooter() {
               of the brand blurb, rather than the brighter, spaced-out rows the
               link columns use. */}
           <address id="contact-us" className="scroll-mt-24 not-italic">
-            <div className="mb-4 text-[12px] leading-none font-medium tracking-[0.22em] text-white/40 uppercase">
+            <div className="mb-4 text-[12px] leading-none font-semibold tracking-[0.14em] text-ink-soft uppercase">
               Contact us
             </div>
-            <p className="m-0 max-w-[30ch] text-[14px] leading-[21px] text-white/55">
+            <p className="m-0 max-w-[30ch] text-[14px] leading-[21px] text-ink-soft">
               {SITE.legalEntity}
               <br />
               {SITE.address}
               <br />
               <a
                 href={`mailto:${SITE.contactEmail}`}
-                className="text-white/75 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white"
+                className="text-ink underline decoration-ink/30 underline-offset-4 hover:text-brand hover:decoration-brand"
               >
                 {SITE.contactEmail}
               </a>
@@ -113,7 +111,7 @@ export function SiteFooter() {
       </RevealGroup>
 
       <div className="mx-auto max-w-[1240px] px-5 pb-10 sm:px-8">
-        <div className="border-t border-white/10 pt-6 text-[13px] leading-none text-white/40">
+        <div className="border-t border-line pt-6 text-[13px] leading-none text-ink-soft">
           © 2026 Yuvabe Studios. Auroville, India.
         </div>
       </div>

@@ -3,8 +3,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
-import { cn } from "@/lib/utils";
-
 /*
   The phone-width nav.
 
@@ -21,10 +19,8 @@ import { cn } from "@/lib/utils";
 */
 export function SiteNavToggle({
   items,
-  dark,
 }: {
   items: ReadonlyArray<{ label: string; href: string }>;
-  dark: boolean;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -46,12 +42,7 @@ export function SiteNavToggle({
         aria-controls="site-nav-sheet"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "-mr-2 inline-flex size-11 items-center justify-center rounded-lg transition-colors sm:hidden",
-          dark
-            ? "text-white/70 hover:bg-white/10 hover:text-white"
-            : "text-ink-muted hover:bg-surface hover:text-ink",
-        )}
+        className="-mr-2 inline-flex size-11 items-center justify-center rounded-lg text-ink transition-colors hover:bg-surface hover:text-brand sm:hidden"
       >
         {open ? (
           <X className="size-5" strokeWidth={1.8} aria-hidden="true" />
@@ -63,13 +54,10 @@ export function SiteNavToggle({
       <div
         id="site-nav-sheet"
         hidden={!open}
-        className={cn(
-          // Opaque, not the header's translucent ground: the sheet drops over
-          // the hero's photo scatter, and at 95% the images read straight
-          // through the link text.
-          "absolute top-full right-0 left-0 border-b sm:hidden",
-          dark ? "border-white/10 bg-night" : "border-line bg-canvas",
-        )}
+        // Opaque, not the header's translucent ground: the sheet drops over
+        // the hero's photo scatter, and at 92% the images read straight
+        // through the link text.
+        className="absolute top-full right-0 left-0 border-b border-line bg-white sm:hidden"
       >
         <nav className="mx-auto flex max-w-[1240px] flex-col px-5 py-1">
           {items.map((item) => (
@@ -77,12 +65,7 @@ export function SiteNavToggle({
               key={item.label}
               href={item.href}
               onClick={() => setOpen(false)}
-              className={cn(
-                "flex min-h-12 items-center text-[15px] font-medium",
-                dark
-                  ? "text-white/75 hover:text-white"
-                  : "text-ink-muted hover:text-ink",
-              )}
+              className="flex min-h-12 items-center text-[15px] font-medium text-ink hover:text-brand"
             >
               {item.label}
             </a>

@@ -59,7 +59,7 @@ export const CONTEXT_STEPS: readonly ContextStep[] = [
   {
     key: "trends",
     label: "Trends",
-    color: "#5829c7",
+    color: "#0057ff",
     glyph: (
       <>
         <path d="M3 17l6-6 4 4 8-8" />
@@ -188,7 +188,7 @@ export function ChipHead({ step, x }: { step: ContextStep; x: number }) {
         y={CHIP_HEAD.label}
         textAnchor="middle"
         style={{ fontWeight: "500", fontSize: "15px" }}
-        fill="#6b7280"
+        fill="#5b6282"
       >
         {step.label}
       </text>
