@@ -21,7 +21,7 @@ export function SiteHeader() {
       // underside rather than covering the page.
       className="relative sticky top-0 z-40 border-b border-line bg-white/92 backdrop-blur-[10px]"
     >
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-5 sm:h-[72px] sm:gap-6 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-5 sm:h-[72px] sm:gap-6 sm:px-8">
         <Link href="/" className="flex shrink-0 items-center">
           <PlentyWordmark className="h-8 w-[66px] sm:h-9 sm:w-[75px]" />
         </Link>

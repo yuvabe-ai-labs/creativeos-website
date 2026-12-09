@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function FinalCta() {
   return (
     <section className="band-wash">
-      <div className="mx-auto max-w-[1240px] px-5 pt-20 pb-24 sm:px-8 sm:pt-28 sm:pb-30">
+      <div className="mx-auto max-w-page px-5 pt-20 pb-24 sm:px-8 sm:pt-28 sm:pb-30">
         <Reveal>
           <h2
             className={cn(

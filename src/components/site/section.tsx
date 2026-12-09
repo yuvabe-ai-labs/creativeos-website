@@ -3,8 +3,8 @@ import { BandShapes, type BandShapesVariant } from "@/components/site/band-shape
 import { cn } from "@/lib/utils";
 
 /**
- * The page is a stack of numbered, rule-separated bands sharing one 1240px
- * measure. `Section` owns that chrome so each section file is only its content.
+ * The page is a stack of numbered, rule-separated bands sharing one measure
+ * (`max-w-page`, set in globals.css). `Section` owns that chrome so each section file is only its content.
  *
  * Every band stands on the same ground — white washing to a 4% brand tint —
  * with its own arrangement of brand shapes behind the content.
@@ -38,7 +38,7 @@ export function Section({
       )}
     >
       {shapes ? <BandShapes variant={shapes} /> : null}
-      <div className="relative z-[1] mx-auto flex max-w-[1240px] flex-col gap-7 px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
+      <div className="relative z-[1] mx-auto flex max-w-page flex-col gap-7 px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
         {eyebrow ? (
           <Reveal>
             <Eyebrow>{index ? `${index} · ${eyebrow}` : eyebrow}</Eyebrow>

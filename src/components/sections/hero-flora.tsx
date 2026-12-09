@@ -15,8 +15,9 @@ import { CtaLink } from "@/components/site/cta-link";
   output — swap the files, keep the frames.
 
   Positions are percentages of the hero, not a grid: the scatter *is* the
-  layout. Two cards clip the viewport edge on purpose — the canvas reads as
-  continuing past the frame.
+  layout. The three cards that sit against a side edge keep `SIDE_GUTTER`
+  clear of it, so every frame is whole on screen, shadow included; only the
+  bottle at the floor runs past the bottom, where the page continues anyway.
 
   BELOW `md` THE SCATTER DOES NOT SURVIVE AS A SCATTER. A phone viewport is
   narrow and tall: percentage positions that clear the headline at 1440px sit
@@ -25,6 +26,14 @@ import { CtaLink } from "@/components/site/cta-link";
   `MobileCluster` below — the same frames, the same float, laid out in normal
   flow above the headline where nothing can collide with it.
 */
+/** Clearance between an edge-hugging card and the side of the screen. */
+const SIDE_GUTTER = "1.5%";
+
+/** The cream jar's edge and width, shared so the haircare card can sit
+    beside it rather than under it. */
+const CREAM_RIGHT = "3%";
+const CREAM_WIDTH = "clamp(100px, 11vw, 180px)";
+
 const CARDS: Array<{
   src: string;
   alt: string;
@@ -40,7 +49,7 @@ const CARDS: Array<{
   {
     src: "/assets/hero/placeholder-02.jpg",
     alt: "Campaign fashion still",
-    pos: { left: "-2%", top: "7%", width: "clamp(120px, 15vw, 230px)" },
+    pos: { left: SIDE_GUTTER, top: "7%", width: "clamp(120px, 15vw, 230px)" },
     ratio: "3 / 4",
     delay: 0.15,
     float: "9s",
@@ -59,7 +68,11 @@ const CARDS: Array<{
   {
     src: "/assets/hero/placeholder-05.jpg",
     alt: "Beauty close-up",
-    pos: { right: "-2%", top: "5%", width: "clamp(150px, 23vw, 350px)" },
+    // Whole on screen, so it can no longer hide part of itself past the edge
+    // to clear the headline. Instead it fills the room between the gutter and
+    // 400px right of centre (the headline's first line ends ~380px past
+    // centre), and only reaches its full 350px from ~1550px up.
+    pos: { right: SIDE_GUTTER, top: "5%", width: "clamp(150px, 48.5vw - 400px, 350px)" },
     ratio: "16 / 10",
     delay: 0.33,
     float: "10s",
@@ -69,7 +82,10 @@ const CARDS: Array<{
   {
     src: "/assets/hero/placeholder-06.jpg",
     alt: "Portrait still",
-    pos: { left: "9%", top: "41%", width: "clamp(90px, 10vw, 160px)" },
+    // Off the cards beside it where there is room: 560px left of centre
+    // (the card, a gap, and half the headline's second line), held between
+    // 9% on a laptop, where the headline is close, and 13% on a wide screen.
+    pos: { left: "clamp(9%, 50% - 560px, 13%)", top: "41%", width: "clamp(90px, 10vw, 160px)" },
     ratio: "3 / 4",
     delay: 0.42,
     float: "8s",
@@ -77,7 +93,7 @@ const CARDS: Array<{
   {
     src: "/assets/hero/placeholder-09.jpg",
     alt: "Skincare product still",
-    pos: { left: "0%", bottom: "6%", width: "clamp(110px, 12vw, 190px)" },
+    pos: { left: SIDE_GUTTER, bottom: "6%", width: "clamp(110px, 12vw, 190px)" },
     ratio: "3 / 4",
     delay: 0.51,
     float: "8.5s",
@@ -85,7 +101,7 @@ const CARDS: Array<{
   {
     src: "/assets/hero/placeholder-12.jpg",
     alt: "Cream jar campaign still",
-    pos: { right: "3%", top: "48%", width: "clamp(100px, 11vw, 180px)" },
+    pos: { right: CREAM_RIGHT, top: "48%", width: CREAM_WIDTH },
     ratio: "3 / 4",
     delay: 0.6,
     float: "7s",
@@ -93,7 +109,13 @@ const CARDS: Array<{
   {
     src: "/assets/hero/placeholder-13.jpg",
     alt: "Haircare range still",
-    pos: { right: "8%", bottom: "5%", width: "clamp(120px, 15vw, 240px)" },
+    // Ends 24px short of the cream jar's left edge at every width, so the
+    // two never overlap whatever the window height.
+    pos: {
+      right: `calc(${CREAM_RIGHT} + ${CREAM_WIDTH} + 24px)`,
+      bottom: "5%",
+      width: "clamp(120px, 15vw, 240px)",
+    },
     ratio: "4 / 3",
     delay: 0.69,
     float: "9.5s",
@@ -102,7 +124,7 @@ const CARDS: Array<{
   {
     src: "/assets/hero/placeholder-14.jpg",
     alt: "Bottle product still",
-    pos: { left: "15%", bottom: "-9%", width: "clamp(80px, 9vw, 140px)" },
+    pos: { left: "20%", bottom: "-9%", width: "clamp(80px, 9vw, 140px)" },
     ratio: "3 / 4",
     delay: 0.78,
     float: "8s",
@@ -309,7 +331,7 @@ export function HeroFlora() {
       </div>
 
       {/* The floor of the stage: the hero diagram's caption, carried over. */}
-      <div className="relative z-[2] mx-auto w-full max-w-[1240px] px-5 pb-10 sm:px-8 sm:pb-12">
+      <div className="relative z-[2] mx-auto w-full max-w-page px-5 pb-10 sm:px-8 sm:pb-12">
         <p className="m-0 text-center text-[12px] leading-[1.9] font-semibold tracking-[0.12em] text-ink-soft uppercase">
           Everything the agency knows,
           <br />

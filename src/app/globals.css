@@ -97,6 +97,11 @@
 
   /* The source hides the hero visual below 1080px; `hero:` is its inverse. */
   --breakpoint-hero: 1081px;
+
+  /* The page measure every band, the header and the footer share
+     (`max-w-page`), so their edges line up. Widened from 1240px: on a
+     ~1500px laptop screen that left ~180px of empty margin a side. */
+  --container-page: 1360px;
 }
 
 /* --- DIAGRAM TYPE SYSTEM ---------------------------------------------------

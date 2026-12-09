@@ -34,7 +34,7 @@ export function LegalPage({
       <SiteHeader />
       <main className="w-full">
         <section className="band-wash border-b border-line">
-          <div className="mx-auto max-w-[1240px] px-5 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-14">
+          <div className="mx-auto max-w-page px-5 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-14">
             <Reveal>
               <Eyebrow>Legal</Eyebrow>
               <h1 className="font-display mt-6 mb-0 max-w-[20ch] text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.06] font-bold tracking-[-0.025em] text-ink">
@@ -52,7 +52,7 @@ export function LegalPage({
         </section>
 
         <section className="border-b border-line">
-          <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
+          <div className="mx-auto grid max-w-page grid-cols-1 gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
             <nav
               aria-label="On this page"
               className="top-16 h-max sm:top-28 lg:sticky lg:block"

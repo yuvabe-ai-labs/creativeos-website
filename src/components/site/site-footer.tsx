@@ -41,7 +41,7 @@ const COLUMNS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-white">
-      <RevealGroup className="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:px-8 sm:pt-16 sm:pb-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.1fr]">
+      <RevealGroup className="mx-auto grid max-w-page grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:px-8 sm:pt-16 sm:pb-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.1fr]">
         <RevealItem>
           <PlentyWordmark className="mb-[18px] h-9 w-[75px]" />
           <p className="mt-0 mb-6 max-w-[34ch] text-[14px] leading-[21px] text-ink-soft">
@@ -110,7 +110,7 @@ export function SiteFooter() {
         </RevealItem>
       </RevealGroup>
 
-      <div className="mx-auto max-w-[1240px] px-5 pb-10 sm:px-8">
+      <div className="mx-auto max-w-page px-5 pb-10 sm:px-8">
         <div className="border-t border-line pt-6 text-[13px] leading-none text-ink-soft">
           © 2026 Yuvabe Studios. Auroville, India.
         </div>

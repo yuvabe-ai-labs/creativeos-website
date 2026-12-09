@@ -8,8 +8,13 @@ import { cn } from "@/lib/utils";
 /*
   The Plan / Create / Compound expanding panels, ported from the Design Canvas
   draft (design-reference/.../CreativeOS Pipeline.dc.html), in the v1 board's
-  card dress: white cards edged in brand, brand numbers, ink verbs, brand
-  stats.
+  card dress: cards in a light brand tint edged in brand, brand numbers, ink
+  verbs, brand stats.
+
+  The tint (`CARD_TINT`, ~7% brand at the top easing to ~5% at the foot) is a
+  step above the band's own 4% wash, so a resting card reads as a lifted blue
+  panel rather than a white hole in the band. The edge scrim is the same tint,
+  or it would put white back exactly where the type sits.
 
   Hovering a panel grows it to 2.1x the width of its neighbours. Every panel
   keeps `flex-basis: 0%`, so width is distributed purely by grow ratio and the
@@ -22,10 +27,10 @@ import { cn } from "@/lib/utils";
   grows is the one that moves. Every hover restarts the take from the
   beginning; skipped entirely under reduced motion.
 
-  Idle, the video is ghosted to 22% into the white card under the canvas dot
+  Idle, the video is ghosted to 22% into the tinted card under the canvas dot
   grid; the hovered panel brings its video up to full brightness and the
-  grid lifts away. A white scrim at the top and bottom edges keeps the ink
-  type legible over either state.
+  grid lifts away. A scrim in the card's tint at the top and bottom edges
+  keeps the ink type legible over either state.
 
   NONE OF THE HOVER CHOREOGRAPHY EXISTS ON A PHONE. Below `lg` the panels
   stack, there is no pointer to hover with, and no panel is ever `active` — so
@@ -38,6 +43,10 @@ import { cn } from "@/lib/utils";
 
 /** Matches the flex-grow transition; the text fade waits it out (see below). */
 const GROW_MS = 550;
+
+/* The resting card's light brand shade, top and foot: brand mixed into
+   white at ~7% and ~5%. Kept as two stops so the scrim can match them. */
+const CARD_TINT = { top: "237,243,255", foot: "242,246,255" };
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 const PANELS: Array<{
@@ -138,7 +147,7 @@ export function CanvasPipelinePanels() {
             onFocus={() => setHov(i)}
             onBlur={() => setHov(0)}
             className={cn(
-              "relative flex min-h-[300px] min-w-0 flex-col overflow-hidden rounded-[22px] border-[1.5px] border-brand/30 bg-white shadow-[0_18px_44px_rgba(12,18,48,.10)] outline-none focus-visible:ring-2 focus-visible:ring-brand lg:block lg:min-h-[660px]",
+              "relative flex min-h-[300px] min-w-0 flex-col overflow-hidden rounded-[22px] border-[1.5px] border-brand/30 shadow-[0_18px_44px_rgba(12,18,48,.10)] outline-none focus-visible:ring-2 focus-visible:ring-brand lg:block lg:min-h-[660px]",
               // The grow ratio is the whole expansion mechanism, and it only
               // means anything in the `lg` row. Left unscoped it still applies
               // in the stacked column below `lg`, where flex runs vertically —
@@ -151,6 +160,7 @@ export function CanvasPipelinePanels() {
             )}
             style={{
               "--panel-grow": active ? 2.1 : 1,
+              background: `linear-gradient(180deg, rgb(${CARD_TINT.top}) 0%, rgb(${CARD_TINT.foot}) 100%)`,
               transitionDuration: `${GROW_MS}ms`,
               transitionTimingFunction: EASE,
             } as React.CSSProperties}
@@ -185,11 +195,15 @@ export function CanvasPipelinePanels() {
                 transition: reduced ? undefined : `opacity ${GROW_MS}ms ${EASE}`,
               }}
             />
-            {/* The scrim: white at the top and bottom edges, where the type
-                sits, clear through the middle where the canvas shows. */}
+            {/* The scrim: the card's own tint at the top and bottom edges,
+                where the type sits, clear through the middle where the
+                canvas shows. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.94)_0%,rgba(255,255,255,0)_30%,rgba(255,255,255,0)_56%,rgba(255,255,255,.95)_100%)]"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background: `linear-gradient(180deg, rgba(${CARD_TINT.top},.94) 0%, rgba(${CARD_TINT.top},0) 30%, rgba(${CARD_TINT.foot},0) 56%, rgba(${CARD_TINT.foot},.95) 100%)`,
+              }}
             />
 
             <div className="pointer-events-none relative flex items-baseline gap-3.5 px-6 pt-6 whitespace-nowrap sm:px-9 sm:pt-8 lg:absolute lg:top-8 lg:right-9 lg:left-9 lg:p-0">

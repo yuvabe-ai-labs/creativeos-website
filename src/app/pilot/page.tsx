@@ -42,7 +42,7 @@ export default async function PilotPage({
           which puts the form directly after the headline.
         */}
         <section className="band-wash border-b border-line">
-          <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-10 px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+          <div className="mx-auto grid max-w-page grid-cols-1 items-start gap-10 px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
             <Reveal>
               <Eyebrow className="mb-6">Pilot programme</Eyebrow>
               <h1 className="font-display m-0 max-w-[20ch] text-[clamp(2.3rem,4.4vw,3.8rem)] leading-[1.05] font-bold tracking-[-0.025em] text-ink">

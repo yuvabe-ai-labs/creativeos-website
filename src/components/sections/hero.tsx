@@ -32,7 +32,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative z-[2] mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pt-[104px] pb-[110px] hero:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+      <div className="relative z-[2] mx-auto grid max-w-page grid-cols-1 items-center gap-16 px-8 pt-[104px] pb-[110px] hero:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
         {/* Above the fold, so this reads as a page-load entrance rather than a
             scroll reveal — same wrapper, it simply fires immediately. */}
         <RevealGroup>

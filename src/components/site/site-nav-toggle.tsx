@@ -59,7 +59,7 @@ export function SiteNavToggle({
         // through the link text.
         className="absolute top-full right-0 left-0 border-b border-line bg-white sm:hidden"
       >
-        <nav className="mx-auto flex max-w-[1240px] flex-col px-5 py-1">
+        <nav className="mx-auto flex max-w-page flex-col px-5 py-1">
           {items.map((item) => (
             <a
               key={item.label}
