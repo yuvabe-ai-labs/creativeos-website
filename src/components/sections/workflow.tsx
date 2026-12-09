@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { Section, SectionHeading } from "@/components/site/section";
 
 const DEMO_VIDEO_SRC =
-  "https://storage.googleapis.com/creativeos-assets/demo-assets/Demo(comp).mp4";
+  "https://storage.googleapis.com/yuvabe-creativeos-demo-videos/plenty-demo-feature-tour.mp4";
 
 /**
  * Stand-in for the source's `<image-slot>`, which ships empty in the Design
@@ -37,17 +37,10 @@ function ProductionCanvas() {
 */
 export function Workflow() {
   return (
-    <Section
-      id="workflow"
-      index="03"
-      eyebrow="How it works"
-      shapes="workflow"
-    >
+    <Section id="workflow" index="03" eyebrow="How it works" shapes="workflow">
       <div>
         <Reveal>
-          <SectionHeading>
-            Work compounds instead of restarting.
-          </SectionHeading>
+          <SectionHeading>Work compounds instead of restarting.</SectionHeading>
         </Reveal>
 
         {/*
