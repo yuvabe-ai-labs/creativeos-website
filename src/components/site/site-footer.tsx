@@ -18,13 +18,13 @@ const COLUMNS = [
       { label: "Production learning", href: "/#workflow" },
     ],
   },
-  {
-    heading: "Company",
-    links: [
-      { label: "Yuvabe Studios", href: "https://yuvabe.com" },
-      { label: "Pilot programme", href: "/pilot" },
-    ],
-  },
+  // {
+  //   heading: "Company",
+  //   links: [
+  //     { label: "Yuvabe Studios", href: "https://yuvabe.com" },
+  //     { label: "Pilot programme", href: "/pilot" },
+  //   ],
+  // },
   {
     heading: "Legal",
     links: [
@@ -41,7 +41,7 @@ const COLUMNS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-white">
-      <RevealGroup className="mx-auto grid max-w-page grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:px-8 sm:pt-16 sm:pb-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.1fr]">
+      <RevealGroup className="mx-auto grid max-w-page grid-cols-1 gap-10 px-5 pt-14 pb-10 sm:px-8 sm:pt-16 sm:pb-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
         <RevealItem>
           <PlentyWordmark className="mb-[18px] h-9 w-[75px]" />
           <p className="mt-0 mb-6 max-w-[34ch] text-[14px] leading-[21px] text-ink-soft">
@@ -82,7 +82,7 @@ export function SiteFooter() {
         ))}
 
         {/* The site's one "Contact us" block: the footer is on every page, so
-            no separate page is needed. Styled as a fifth column so it lines up
+            no separate page is needed. Styled as the last column so it lines up
             with the link columns. The legal pages no longer carry their own
             Contact sections; this is the one place the details appear. Every
             value comes from SITE, the same source the legal pages quote. */}
